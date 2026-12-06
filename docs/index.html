@@ -394,9 +394,10 @@ python scripts/regenerate_public_figures.py                     # Deterministic 
   <script>
     (function () {
       const slider = document.getElementById('rhoSlider');
-      // Exact Task 2 5-seed infinite-population classical baseline (corrected_audit_cost.csv: n_needed_inf_pop = 970.981 -> n_needed_fpc = 941.838)
-      const N = 21362, n0 = 970.9810629762752;
-      const nBase = n0 / (1 + (n0 - 1) / N);
+      // Anchor exact Task 2 5-seed FPC baseline (corrected_audit_cost.csv: n_needed_fpc = 941.838016)
+      // Invert nBase = n0 / (1 + (n0 - 1) / N) so rho = 0 gives exactly nFpc = 941.8 (942).
+      const N = 21362, nBase = 941.83801637418;
+      const n0 = (nBase * (N - 1)) / (N - nBase);
       function update() {
         const rho = parseFloat(slider.value);
         const tau = 1 / (1 - rho * rho);
