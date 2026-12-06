@@ -1,0 +1,33 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package and dev dependencies
+        run: pip install -e ".[dev]"
+      - name: Static lint check (ruff)
+        run: ruff check src tests scripts
+      - name: Automated unit & regression tests
+        run: pytest -q
+      - name: Instant offline PPI++ statistical demo
+        run: python scripts/demo_offline_ppi.py
+      - name: End-to-end offline synthetic pipeline (smoke.yaml)
+        env:
+          METAAUDIT_DISABLE_PORTFOLIO_LEDGER: "1"
+        run: python scripts/run_all.py --config configs/smoke.yaml --stages data budget generate judge analyze report
+      - name: Deterministic public scientific figure regeneration
+        run: python scripts/regenerate_public_figures.py

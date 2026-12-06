@@ -1,0 +1,9 @@
+# Open-weight judge only (run on a GPU node with vLLM serving on :8000). Separate run dir; merge in the paper.
+run_name: full_qwen
+budget_usd: 1
+data: {source: hf}
+judges:
+  - {name: qwen2.5-7b, model: Qwen/Qwen2.5-7B-Instruct, base_url: "http://localhost:8000/v1",
+     api_key_env: VLLM_KEY, logprobs: true, price_in: 0, price_out: 0, max_workers: 32}
+protocols: [direct, rubric]
+manipulation: {max_items: 2000}

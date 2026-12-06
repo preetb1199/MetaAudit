@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "MetaAudit: Statistically Reliable and Cost-Efficient LLM-as-a-Judge Auditing via Finite-Population Prediction-Powered Inference"
+message: "If you use MetaAudit in your research, please cite this frozen v4.0.0 research baseline using the metadata below."
+type: software
+authors:
+  - family-names: "Baxi"
+    given-names: "Preet"
+    website: "https://www.preet-baxi.com/"
+version: "4.0.0"
+date-released: "2026-12-06"
+license: MIT
+repository-code: "https://github.com/preetb1199/MetaAudit"
+url: "https://www.preet-baxi.com/MetaAudit/"
+keywords:
+  - llm-as-a-judge
+  - prediction-powered-inference
+  - ppi-plus-plus
+  - statistical-auditing
+  - finite-population-inference
+  - sequential-testing
+  - ai-reliability
+  - evaluation

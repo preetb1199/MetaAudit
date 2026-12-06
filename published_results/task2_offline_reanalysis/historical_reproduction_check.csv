@@ -1,0 +1,11 @@
+table,metric,max_abs_diff,exact_match
+v3.judge_validation,n,0.0,True
+v3.judge_validation,parse_rate,0.0,True
+v3.judge_validation,auroc,0.0,True
+v3.judge_validation,qwk,0.0,True
+v3.judge_validation,precision,0.0,True
+v3.judge_validation,recall,0.0,True
+v3.judge_validation,ece,0.0,True
+v3.judge_validation,judge_defect_rate,0.0,True
+v3.judge_validation,true_defect_rate,0.0,True
+v3.manipulation_items,evasion_rate,0.0,True

@@ -1,0 +1,16 @@
+domain,generator,judge,checker_flip_rate,mean_defect_rate,mean_tau_th,p10_tau_th,mean_eps_approx
+math,gen-gpt-4o-mini,deepseek-v4-flash-thinking,0.0,0.1967,5.7537,5.7537,0.2792
+math,gen-gpt-4o-mini,deepseek-v4-flash-thinking,0.005,0.1997,4.9716,4.4929,0.3239
+math,gen-gpt-4o-mini,deepseek-v4-flash-thinking,0.01,0.2037,4.5351,3.9287,0.3548
+math,gen-gpt-4o-mini,deepseek-v4-flash-thinking,0.02,0.2108,3.6927,3.1941,0.4321
+math,gen-gpt-4o-mini,deepseek-v4-flash-thinking,0.05,0.2246,2.5888,2.288,0.6049
+code,gen-deepseek-v4-flash,deepseek-v4-flash-thinking,0.0,0.17,3.0542,3.0542,0.5435
+code,gen-deepseek-v4-flash,deepseek-v4-flash-thinking,0.005,0.173,2.8798,2.7118,0.576
+code,gen-deepseek-v4-flash,deepseek-v4-flash-thinking,0.01,0.1762,2.6722,2.4193,0.6197
+code,gen-deepseek-v4-flash,deepseek-v4-flash-thinking,0.02,0.1863,2.3609,2.0995,0.6945
+code,gen-deepseek-v4-flash,deepseek-v4-flash-thinking,0.05,0.2025,1.9615,1.7471,0.8183
+trivia,gen-gpt-4o-mini,deepseek-v4-flash-thinking,0.0,0.175,2.2747,2.2747,0.7254
+trivia,gen-gpt-4o-mini,deepseek-v4-flash-thinking,0.005,0.1781,2.194,2.1228,0.75
+trivia,gen-gpt-4o-mini,deepseek-v4-flash-thinking,0.01,0.1817,2.0851,2.0039,0.7857
+trivia,gen-gpt-4o-mini,deepseek-v4-flash-thinking,0.02,0.1883,1.959,1.8284,0.8303
+trivia,gen-gpt-4o-mini,deepseek-v4-flash-thinking,0.05,0.2075,1.6632,1.5899,0.9546

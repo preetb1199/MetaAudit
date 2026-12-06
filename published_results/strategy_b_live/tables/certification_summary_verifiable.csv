@@ -1,0 +1,8 @@
+method,type1_max,type1_max_lo,type1_max_hi,power,judge
+classical_clt,0.08,0.052382328372331775,0.12032964320384165,0.72,deepseek-v4-flash-thinking
+classical_ec,0.08,0.052382328372331775,0.12032964320384165,0.72,deepseek-v4-flash-thinking
+classical_wilson,0.048,0.02766820153069461,0.08201230121318728,0.592,deepseek-v4-flash-thinking
+judge_only,1.0,0.9848667005045553,0.9999999999999998,1.0,deepseek-v4-flash-thinking
+ppi_pp,0.128,0.09214693307442182,0.17511224175018894,0.988,deepseek-v4-flash-thinking
+ppi_pp_ec,0.116,0.08199160692455615,0.16163076708794527,0.984,deepseek-v4-flash-thinking
+strat_ppi_pp,0.112,0.07863430779240635,0.1571091326160586,0.996,deepseek-v4-flash-thinking

@@ -1,0 +1,19 @@
+# Pilot: real data, small (1,200 HelpSteer2 items + 300 MT-Bench pairs), BOTH API judges.
+# Checks loaders, logprobs, the DeepSeek thinking toggle, parse rates (>= 0.97) and real cost per call.
+run_name: pilot
+budget_usd: 5
+data: {source: hf, helpsteer2_max_items: 1200, mtbench_max_pairs: 300}
+judges:
+  - {name: gpt-4o-mini, model: gpt-4o-mini, api_key_env: OPENAI_API_KEY, logprobs: true,
+     price_in: 0.15, price_out: 0.60, max_workers: 16}
+  - {name: deepseek-v4-flash, model: deepseek-v4-flash, base_url: "https://api.deepseek.com",
+     api_key_env: DEEPSEEK_API_KEY, logprobs: true, price_in: 0.14, price_out: 0.28, max_workers: 16,
+     extra_body: {thinking: {type: disabled}}}
+protocols: [direct, rubric]
+primary: {judge: gpt-4o-mini, protocol: rubric}
+manipulation: {max_items: 150, rhos: [0.0, 0.1, 0.3]}
+mtbench: {min_comparisons: 40}
+audit: {n_grid: [50, 100, 200], reps: 500}
+certification: {batch_size: 500, n_audit: 100, reps: 200}
+sequential: {batch_size: 500, max_n: 400, reps: 100}
+meta_audit: {n_items: 1200, reps: 5}

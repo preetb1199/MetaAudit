@@ -1,0 +1,118 @@
+{
+  "n_total_math_thinking": 21288,
+  "n_unparsed_v3": 454,
+  "n_recovered_from_cache_sqlite": 454,
+  "category_counts": {
+    "empty_output_truncated_in_reasoning": 454
+  },
+  "tout_summary_unparsed": {
+    "min": 1142,
+    "median": 4096.0,
+    "max": 4097,
+    "pct_ge_1000": 1.0
+  },
+  "n_strictly_recoverable": 0,
+  "associations": {
+    "unparsed_defect_rate": 0.7907488986784141,
+    "parsed_defect_rate": 0.17097052894307382,
+    "unparsed_mean_resp_len": 2076.4603524229074,
+    "parsed_mean_resp_len": 1298.379907842949,
+    "unparsed_rate_by_level": {
+      "Level 1": 0.001998001998001998,
+      "Level 2": 0.007136485280999108,
+      "Level 3": 0.00808526277104006,
+      "Level 4": 0.023760330578512397,
+      "Level 5": 0.06563706563706563,
+      "Level ?": 0.0,
+      "gsm8k": 0.012170154686078252
+    },
+    "unparsed_defect_rate_by_level": {
+      "Level 1": {
+        "count": 2,
+        "mean": 0.5
+      },
+      "Level 2": {
+        "count": 16,
+        "mean": 0.6875
+      },
+      "Level 3": {
+        "count": 22,
+        "mean": 0.5909090909090909
+      },
+      "Level 4": {
+        "count": 69,
+        "mean": 0.7971014492753623
+      },
+      "Level 5": {
+        "count": 238,
+        "mean": 0.8823529411764706
+      },
+      "gsm8k": {
+        "count": 107,
+        "mean": 0.6448598130841121
+      }
+    }
+  },
+  "missingness_treatments": {
+    "orig_mean_imputed": {
+      "n_unparsed_remaining": 454,
+      "missing_rate": 0.021326568959037957,
+      "recall_parsed": 0.8483997754070747,
+      "recall_e2e": 0.7707217546544249,
+      "manski_recall_bounds": [
+        0.7707217546544249,
+        0.8622800306044377
+      ],
+      "rho": 0.8601689145195572,
+      "ess_theoretical": 3.84453561465867,
+      "ppi_pp_cov_n200": 0.94,
+      "ppi_pp_ess_n200": 3.556322470789237,
+      "ppi_pp_width_n200": 0.047912484957325106
+    },
+    "strict_recovered_plus_mean_imputed": {
+      "n_unparsed_remaining": 454,
+      "missing_rate": 0.021326568959037957,
+      "recall_parsed": 0.8483997754070747,
+      "recall_e2e": 0.7707217546544249,
+      "manski_recall_bounds": [
+        0.7707217546544249,
+        0.8622800306044377
+      ],
+      "rho": 0.8601689145195572,
+      "ess_theoretical": 3.84453561465867,
+      "ppi_pp_cov_n200": 0.91,
+      "ppi_pp_ess_n200": 3.700696501145143,
+      "ppi_pp_width_n200": 0.0467110160534061
+    },
+    "orig_conservative_fmiss_1": {
+      "n_unparsed_remaining": 454,
+      "missing_rate": 0.021326568959037957,
+      "recall_parsed": 0.8483997754070747,
+      "recall_e2e": 0.7707217546544249,
+      "manski_recall_bounds": [
+        0.7707217546544249,
+        0.8622800306044377
+      ],
+      "rho": 0.8881718750285672,
+      "ess_theoretical": 4.73595353151814,
+      "ppi_pp_cov_n200": 0.905,
+      "ppi_pp_ess_n200": 4.563375302087007,
+      "ppi_pp_width_n200": 0.04219735669161267
+    },
+    "strict_recovered_plus_fmiss_1": {
+      "n_unparsed_remaining": 454,
+      "missing_rate": 0.021326568959037957,
+      "recall_parsed": 0.8483997754070747,
+      "recall_e2e": 0.7707217546544249,
+      "manski_recall_bounds": [
+        0.7707217546544249,
+        0.8622800306044377
+      ],
+      "rho": 0.8881718750285672,
+      "ess_theoretical": 4.73595353151814,
+      "ppi_pp_cov_n200": 0.85,
+      "ppi_pp_ess_n200": 4.550922148658731,
+      "ppi_pp_width_n200": 0.042140387048246894
+    }
+  }
+}

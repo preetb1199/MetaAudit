@@ -1,0 +1,5 @@
+domain,n_cells_full,median_eps_soft,min_eps_soft,median_tau_soft,max_tau_soft,max_tau_observed_ppi,cells_beating_2x_soft,cells_beating_2x_ci_lo,violations_of_dorner_bound,anchor_median_eps_soft,anchor_max_tau_soft,source
+subjective,4,1.2748,1.1791,1.2907,1.3892,1.2868,0,0,0,1.2791,1.2921,historical_v3_hs2_2026-10
+trivia,18,1.4,0.7227,1.1892,2.2625,2.2163,2,0,0,1.2246,2.2625,live_strategy_b_2026-12
+code,18,1.2419,0.538,1.1993,2.9675,2.756,5,0,0,1.2338,2.9675,live_strategy_b_2026-12
+math,18,1.0351,0.2807,1.5422,5.7419,5.172,4,2,0,1.033,5.7419,live_strategy_b_2026-12

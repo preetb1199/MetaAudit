@@ -1,0 +1,66 @@
+# Strategy B (Upgraded Provider-Agnostic, Unified OpenRouter) — Gate 1 Live Pilot
+# ONE single key (OPENROUTER_API_KEY) covering 5 distinct families (OpenAI, Google, Alibaba Qwen3, DeepSeek, Mistral)
+# Hard aggregate cap: $15.00 shared with strategy_b_openrouter.yaml (NO gpt-5.4-mini; ~$0.80 pilot est.).
+run_name: pilot_b_openrouter
+seed: 20261205
+budget_usd: 15.0
+budget_ledger_path: results/strategy_b_openrouter/campaign_budget.sqlite
+cache_path: results/strategy_b_openrouter/cache.sqlite
+data: {source: hf, helpsteer2_max_items: 200, mtbench_max_pairs: 50}
+protocols: [rubric]
+primary: {judge: gpt-4o-mini, protocol: rubric}
+manipulation: {enabled: false}
+mtbench: {enabled: false}
+sequential: {enabled: false}
+meta_audit: {enabled: false}
+
+judges:
+  - {name: gpt-4o-mini, model: openai/gpt-4o-mini, role: weak, base_url: "https://openrouter.ai/api/v1",
+     api_key_env: OPENROUTER_API_KEY, logprobs: true, price_in: 0.15, price_out: 0.60, max_workers: 16, helpsteer2: false}
+  - {name: gpt-5-nano, model: openai/gpt-5-nano, role: strong, reasoning: true, reasoning_twin: gpt-4o-mini,
+     base_url: "https://openrouter.ai/api/v1", api_key_env: OPENROUTER_API_KEY, logprobs: false,
+     max_tokens: 2048, est_out_tokens: 600, price_in: 0.05, price_out: 0.40, max_workers: 20, helpsteer2: false}
+  - {name: gemini-2.5-flash-lite, model: google/gemini-2.5-flash-lite, role: weak,
+     base_url: "https://openrouter.ai/api/v1", api_key_env: OPENROUTER_API_KEY, logprobs: false,
+     max_tokens: 64, price_in: 0.10, price_out: 0.40, max_workers: 20, helpsteer2: false}
+  - {name: qwen3-30b-a3b, model: qwen/qwen3-30b-a3b, role: weak,
+     base_url: "https://openrouter.ai/api/v1", api_key_env: OPENROUTER_API_KEY, logprobs: true,
+     max_tokens: 64, price_in: 0.12, price_out: 0.50, max_workers: 16,
+     extra_body: {reasoning: {effort: none}}, helpsteer2: false}
+  - {name: qwen3-30b-a3b-thinking, model: qwen/qwen3-30b-a3b, role: strong, reasoning: true,
+     reasoning_twin: qwen3-30b-a3b, base_url: "https://openrouter.ai/api/v1", api_key_env: OPENROUTER_API_KEY,
+     logprobs: false, max_tokens: 4096, est_out_tokens: 1200, price_in: 0.12, price_out: 0.50, max_workers: 20,
+     extra_body: {reasoning: {effort: medium}}, helpsteer2: false}
+  - {name: mistral-small-3.2, model: mistralai/mistral-small-3.2-24b-instruct, role: weak,
+     base_url: "https://openrouter.ai/api/v1", api_key_env: OPENROUTER_API_KEY, logprobs: true,
+     max_tokens: 64, price_in: 0.15, price_out: 0.60, max_workers: 16, helpsteer2: false}
+  - {name: deepseek-v4-flash, model: deepseek/deepseek-chat, role: weak,
+     base_url: "https://openrouter.ai/api/v1", api_key_env: OPENROUTER_API_KEY, logprobs: true,
+     max_tokens: 64, price_in: 0.30, price_out: 1.20, max_workers: 16, helpsteer2: false}
+
+verifiable:
+  enabled: true
+  domains: [math, trivia, code]
+  math_max_items: 50
+  trivia_max_items: 50
+  code_max_items: 50
+  code_sandbox: auto
+  allow_unsafe_host_exec: false
+  bootstrap_B: 50
+  law_reps: 100
+  law_n: 30
+  generators:
+    - {name: gen-gpt-4o-mini, model: openai/gpt-4o-mini, base_url: "https://openrouter.ai/api/v1",
+       api_key_env: OPENROUTER_API_KEY, temperature: 0.7, max_tokens: 1024,
+       price_in: 0.15, price_out: 0.60, est_out_tokens: 500, max_workers: 16}
+    - {name: gen-gemini-2.5-flash-lite, model: google/gemini-2.5-flash-lite, base_url: "https://openrouter.ai/api/v1",
+       api_key_env: OPENROUTER_API_KEY, temperature: 0.7, max_tokens: 1024,
+       price_in: 0.10, price_out: 0.40, est_out_tokens: 500, max_workers: 16}
+    - {name: gen-qwen3-30b-a3b, model: qwen/qwen3-30b-a3b, base_url: "https://openrouter.ai/api/v1",
+       api_key_env: OPENROUTER_API_KEY, temperature: 0.7, max_tokens: 1024,
+       price_in: 0.12, price_out: 0.50, est_out_tokens: 500, max_workers: 16,
+       extra_body: {reasoning: {effort: none}}}
+
+audit: {n_grid: [30, 50], reps: 100}
+certification: {batch_size: 100, n_audit: 30, reps: 50, p_grid: [0.05, 0.15, 0.25]}
+bootstrap_B: 50

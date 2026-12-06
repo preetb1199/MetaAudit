@@ -1,0 +1,67 @@
+# v4 FINAL study: "When Can an LLM Judge Beat Twice the Data?"
+# Reuses the v2/v3 response cache (every earlier call is free). Prices USD per 1M tokens, checked Oct 2026;
+# the budget guard uses them. Unavailable models (HTTP 404 / model-not-found) are dropped automatically.
+# Keys: OPENAI_API_KEY, DEEPSEEK_API_KEY, DEEPINFRA_API_KEY.  First: --stages data budget (free estimate).
+run_name: full_v4
+cache_path: results/full/cache.sqlite
+budget_usd: 600
+data: {source: hf}
+protocols: [direct, rubric]
+primary: {judge: gpt-4o-mini, protocol: rubric}
+
+judges:
+  # --- v2/v3 judges (all earlier calls cached)
+  - {name: gpt-4o-mini, model: gpt-4o-mini, role: weak, api_key_env: OPENAI_API_KEY, logprobs: true,
+     price_in: 0.15, price_out: 0.60, max_workers: 32}
+  - {name: deepseek-v4-flash, model: deepseek-v4-flash, role: weak, base_url: "https://api.deepseek.com",
+     api_key_env: DEEPSEEK_API_KEY, logprobs: true, price_in: 0.14, price_out: 0.28, max_workers: 32,
+     extra_body: {thinking: {type: disabled}}}
+  - {name: gpt-4.1-mini, model: gpt-4.1-mini, role: strong, api_key_env: OPENAI_API_KEY, logprobs: true,
+     price_in: 0.40, price_out: 1.60, max_workers: 32, protocols: [rubric], mtbench: false, manipulation: false}
+  - {name: deepseek-v4-flash-thinking, model: deepseek-v4-flash, role: strong, reasoning: true,
+     reasoning_twin: deepseek-v4-flash, base_url: "https://api.deepseek.com", api_key_env: DEEPSEEK_API_KEY,
+     logprobs: false, max_tokens: 4096, est_out_tokens: 1200, price_in: 0.14, price_out: 0.28, max_workers: 64,
+     extra_body: {thinking: {type: enabled}}, protocols: [rubric], mtbench: false, manipulation: false}
+  # --- v4 new judges
+  - {name: gpt-5.4-mini, model: gpt-5.4-mini, role: strong, reasoning: true, api_key_env: OPENAI_API_KEY,
+     logprobs: false, max_tokens: 4096, est_out_tokens: 700, price_in: 0.75, price_out: 4.50, max_workers: 32,
+     extra_body: {reasoning_effort: low}, protocols: [rubric], mtbench: false, manipulation: false}
+  - {name: qwen3-235b, model: Qwen/Qwen3-235B-A22B-Instruct-2507, role: strong, base_url: "https://api.deepinfra.com/v1/openai",
+     api_key_env: DEEPINFRA_API_KEY, logprobs: true, price_in: 0.20, price_out: 0.60, max_workers: 32,
+     protocols: [rubric], mtbench: false, manipulation: false}
+  - {name: qwen2.5-7b, model: Qwen/Qwen2.5-7B-Instruct, role: weak, base_url: "https://api.deepinfra.com/v1/openai",
+     api_key_env: DEEPINFRA_API_KEY, logprobs: true, price_in: 0.12, price_out: 0.24, max_workers: 32,
+     protocols: [rubric], mtbench: false, manipulation: false}
+  - {name: llama3.1-8b, model: meta-llama/Meta-Llama-3.1-8B-Instruct, role: weak, base_url: "https://api.deepinfra.com/v1/openai",
+     api_key_env: DEEPINFRA_API_KEY, logprobs: true, price_in: 0.03, price_out: 0.05, max_workers: 32,
+     protocols: [rubric], mtbench: false, manipulation: false}
+
+verifiable:
+  enabled: true
+  domains: [math, trivia, code]
+  math_max_items: 6000          # same 6k problems for every generator (gpt-4o-mini's are cached from v3)
+  trivia_max_items: 4000
+  bootstrap_B: 500
+  law_reps: 500
+  law_n: 400
+  generators:
+    - {name: gen-gpt-4o-mini, model: gpt-4o-mini, api_key_env: OPENAI_API_KEY, temperature: 0.7, max_tokens: 1024,
+       price_in: 0.15, price_out: 0.60, est_out_tokens: 500, max_workers: 32}
+    - {name: gen-deepseek-v4-flash, model: deepseek-v4-flash, base_url: "https://api.deepseek.com", api_key_env: DEEPSEEK_API_KEY,
+       temperature: 0.7, max_tokens: 2048, price_in: 0.14, price_out: 0.28, est_out_tokens: 600, max_workers: 48,
+       extra_body: {thinking: {type: disabled}}}
+    - {name: gen-gpt-5.4-mini, model: gpt-5.4-mini, reasoning: true, api_key_env: OPENAI_API_KEY, max_tokens: 6000,
+       price_in: 0.75, price_out: 4.50, est_out_tokens: 1500, max_workers: 32, extra_body: {reasoning_effort: low}}
+    - {name: gen-qwen2.5-7b, model: Qwen/Qwen2.5-7B-Instruct, base_url: "https://api.deepinfra.com/v1/openai",
+       api_key_env: DEEPINFRA_API_KEY, temperature: 0.7, max_tokens: 2048, price_in: 0.12, price_out: 0.24,
+       est_out_tokens: 600, max_workers: 32}
+    - {name: gen-llama3.1-8b, model: meta-llama/Meta-Llama-3.1-8B-Instruct, base_url: "https://api.deepinfra.com/v1/openai",
+       api_key_env: DEEPINFRA_API_KEY, temperature: 0.7, max_tokens: 2048, price_in: 0.03, price_out: 0.05,
+       est_out_tokens: 600, max_workers: 32}
+
+manipulation: {max_items: 2000, rhos: [0.0, 0.05, 0.1, 0.2, 0.3, 0.5]}
+audit: {n_grid: [50, 100, 200, 400, 800], reps: 2000}
+certification: {reps: 1000}
+sequential: {enabled: false}
+meta_audit: {enabled: false}
+bootstrap_B: 1000

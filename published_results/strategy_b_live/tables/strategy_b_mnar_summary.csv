@@ -1,0 +1,9 @@
+judge,domain,n_total,n_unparsed,missing_rate,defect_rate_parsed,defect_rate_unparsed,defect_rate_ratio,median_out_tokens_parsed,median_out_tokens_unparsed
+gpt-5-nano,ALL,4499,139,0.030896,0.158716,0.755396,4.759,,
+gpt-5-nano,math,1800,96,0.053333,0.151408,0.854167,5.641,,
+gpt-5-nano,code,899,35,0.038932,0.212963,0.542857,2.549,,
+gpt-5-nano,trivia,1800,8,0.004444,0.139509,0.5,3.584,,
+deepseek-v4-flash-thinking,ALL,4499,22,0.00489,0.175341,0.545455,3.111,,
+deepseek-v4-flash-thinking,math,1800,0,0.0,0.188889,,,,
+deepseek-v4-flash-thinking,code,899,21,0.023359,0.218679,0.52381,2.395,,
+deepseek-v4-flash-thinking,trivia,1800,1,0.000556,0.140634,1.0,7.111,,

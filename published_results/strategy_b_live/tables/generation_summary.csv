@@ -1,0 +1,10 @@
+domain,generator,n,defect_rate,no_answer
+code,gen-deepseek-v4-flash,300,0.17,0.01
+code,gen-gemini-2.5-flash-lite,299,0.25418060200668896,0.0033444816053511705
+code,gen-gpt-4o-mini,300,0.25333333333333335,0.0
+math,gen-deepseek-v4-flash,600,0.11,0.065
+math,gen-gemini-2.5-flash-lite,600,0.26,0.2
+math,gen-gpt-4o-mini,600,0.19666666666666666,0.06
+trivia,gen-deepseek-v4-flash,600,0.07833333333333334,0.0
+trivia,gen-gemini-2.5-flash-lite,600,0.17,0.03666666666666667
+trivia,gen-gpt-4o-mini,600,0.175,0.0

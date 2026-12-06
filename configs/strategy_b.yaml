@@ -1,0 +1,65 @@
+# Strategy B (Reevaluated Provider-Agnostic Hybrid Roster) — Full Focused Live Validation
+# Preserves original configs in configs/archive_original_{pilot,strategy}_b.yaml.
+# 4 distinct model families (OpenAI, DeepSeek, Google Gemini, Alibaba Qwen3 MoE), 2 reasoning judges
+# (OpenAI gpt-5-nano + DeepSeek exact thinking twin), 3x3 cross-family self-audit diagonal (OpenAI/DeepSeek/Google).
+# Scope: 600 math + 600 trivia + 300 code = 1,500 unique problems x 3 generators (4,500 solutions) x 6 judges (27,000 judgments).
+# Single shared $15.00 hard aggregate cap (campaign_budget.sqlite) + $1,000 portfolio cap. NO gpt-5.4-mini.
+run_name: strategy_b
+seed: 20261205
+budget_usd: 15.0
+budget_ledger_path: results/strategy_b/campaign_budget.sqlite
+cache_path: results/strategy_b/cache.sqlite
+data: {source: hf, helpsteer2_max_items: 200, mtbench_max_pairs: 50}
+protocols: [rubric]
+primary: {judge: gpt-4o-mini, protocol: rubric}
+manipulation: {enabled: false}
+mtbench: {enabled: false}
+sequential: {enabled: false}
+meta_audit: {enabled: false}
+
+judges:
+  - {name: gpt-4o-mini, model: gpt-4o-mini, role: weak, api_key_env: OPENAI_API_KEY, logprobs: true,
+     price_in: 0.15, price_out: 0.60, max_workers: 24, helpsteer2: false}
+  - {name: gpt-5-nano, model: gpt-5-nano, role: strong, reasoning: true, reasoning_twin: gpt-4o-mini,
+     api_key_env: OPENAI_API_KEY, logprobs: false, max_tokens: 1536, est_out_tokens: 450,
+     use_max_completion_tokens: true, drop_params: [temperature],
+     price_in: 0.05, price_out: 0.40, max_workers: 24, helpsteer2: false}
+  - {name: deepseek-v4-flash, model: deepseek-v4-flash, role: weak, base_url: "https://api.deepseek.com",
+     api_key_env: DEEPSEEK_API_KEY, logprobs: true, price_in: 0.30, price_out: 1.20, max_workers: 24,
+     extra_body: {thinking: {type: disabled}}, helpsteer2: false}
+  - {name: deepseek-v4-flash-thinking, model: deepseek-v4-flash, role: strong, reasoning: true,
+     reasoning_twin: deepseek-v4-flash, base_url: "https://api.deepseek.com", api_key_env: DEEPSEEK_API_KEY,
+     logprobs: false, max_tokens: 4096, est_out_tokens: 1000, price_in: 0.30, price_out: 1.20, max_workers: 32,
+     extra_body: {thinking: {type: enabled}}, helpsteer2: false}
+  - {name: gemini-2.5-flash-lite, model: google/gemini-2.5-flash-lite, role: weak,
+     base_url: "https://openrouter.ai/api/v1", api_key_env: OPENROUTER_API_KEY, logprobs: false,
+     max_tokens: 64, price_in: 0.10, price_out: 0.40, max_workers: 24, helpsteer2: false}
+  - {name: qwen3-30b-a3b, model: qwen/qwen3-30b-a3b, role: weak,
+     base_url: "https://openrouter.ai/api/v1", api_key_env: OPENROUTER_API_KEY, logprobs: false,
+     max_tokens: 64, price_in: 0.12, price_out: 0.50, max_workers: 24,
+     extra_body: {reasoning: {effort: none}}, helpsteer2: false}
+
+verifiable:
+  enabled: true
+  domains: [math, trivia, code]
+  math_max_items: 600
+  trivia_max_items: 600
+  code_max_items: 300
+  code_sandbox: auto
+  allow_unsafe_host_exec: false
+  bootstrap_B: 300
+  law_reps: 500
+  law_n: 150
+  generators:
+    - {name: gen-gpt-4o-mini, model: gpt-4o-mini, api_key_env: OPENAI_API_KEY, temperature: 0.7, max_tokens: 1024,
+       price_in: 0.15, price_out: 0.60, est_out_tokens: 500, max_workers: 24}
+    - {name: gen-deepseek-v4-flash, model: deepseek-v4-flash, base_url: "https://api.deepseek.com",
+       api_key_env: DEEPSEEK_API_KEY, temperature: 0.7, max_tokens: 1024, price_in: 0.30, price_out: 1.20,
+       est_out_tokens: 550, max_workers: 24, extra_body: {thinking: {type: disabled}}}
+    - {name: gen-gemini-2.5-flash-lite, model: google/gemini-2.5-flash-lite,
+       base_url: "https://openrouter.ai/api/v1", api_key_env: OPENROUTER_API_KEY, temperature: 0.7,
+       max_tokens: 1024, price_in: 0.10, price_out: 0.40, est_out_tokens: 500, max_workers: 24}
+
+audit: {n_grid: [50, 100, 150], reps: 500}
+certification: {batch_size: 400, n_audit: 100, reps: 500, p_grid: [0.05, 0.10, 0.15, 0.25]}
+bootstrap_B: 300

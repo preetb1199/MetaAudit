@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
+\IfFileExists{generated/macros.tex}{\input{generated/macros.tex}}{}
+
+\title{MetaAudit: Finite-Population Prediction-Powered Data-Quality Auditing with LLM Judges}
+\author{Preet Baxi}
+\date{Working Technical Report (v4.0.0 — Strategy B \& Historical Reanalysis, 2026)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+LLM-as-a-judge systems cheaply score large datasets, yet naive judge-only defect-rate estimates lack statistical validity guarantees and can fail catastrophically under bias or prompt injection. We study finite-population Prediction-Powered Inference (PPI++), cross-fitted multi-judge ensembles (\texttt{xppi}), SRS-WOR Edgeworth-corrected certification, and anytime-valid without-replacement betting across two empirical programs: (i) historical \texttt{v2}/\texttt{v3} audits spanning HelpSteer2 ($N=21{,}362$), MT-Bench ($2{,}575$ matched non-tie human votes), and GSM8K/MATH ($21{,}288$ solutions; $273{,}632$ judge evaluations), and (ii) a focused live multi-domain Strategy~B study ($1{,}500$ unique verifiable problems across mathematics, code, and trivia; $3$ non-reasoning generators $\times$ $6$ judges across $4$ model families; $4{,}499$ evaluated solutions and $26{,}994$ live judge evaluations). Across $54$ live verifiable cells, PPI++ preserves near-nominal coverage ($89.7\%$ mean vs.\ $90\%$ nominal), reasoning judges unlock $>2\times$ effective sample size (ESS) on verifiable math (up to $5.17\times$) and code (up to $2.76\times$), while $9/9$ non-reasoning self-audit cells remain $\le 1.45\times$ via verification--generation parity ($\varepsilon_{\mathrm{own}} \ge 1.095$) with an inconclusive residual self-audit effect (\texttt{H22}: preregistered \texttt{FAIL}, endogeneity-free fixed-effects $p \ge 0.26$). We also document critical methodological diagnostics: algebraic inducement of calibrated soft-agreement regressions ($\tau_{\mathrm{soft}} \approx 2b/\varepsilon_{\mathrm{soft}}$), generator \texttt{max\_tokens=1024} truncation confounding aggregate domain ordering (\texttt{H20}), cross-family missing-not-at-random (MNAR) reasoning-token exhaustion, high-$\rho$ pilot variance failures (\texttt{H13}), and sparse-defect fixed-$n$ Edgeworth anti-conservatism. Blind human and checker annotation queues are built and pending human collection.
+\end{abstract}
+
+\section{Introduction and Attribution}
+MetaAudit is an empirical and systems framework evaluating established statistical auditing estimators---finite-population difference estimation (S\"arndal et al., 1992), PPI/PPI++ (Angelopoulos et al., 2023), cross-fitted xPPI and active PPI (Zrni\'c \& Cand\`es, 2024), anytime-valid betting supermartingales (Waudby-Smith \& Ramdas, 2024), Studentized finite-population Edgeworth expansions (Babu \& Singh, 1985; Hall, 1992), and Dorner et al.'s (ICLR 2025) verification--generation asymmetry framework ($\tau \le (1-\rho^2)^{-1}$ and $\tau \le 2/\varepsilon$)---under realistic LLM-judge deployment conditions.
+
+\section{Experimental Scope}
+\begin{itemize}
+  \item \textbf{Historical \texttt{v2}/\texttt{v3} Corpus ($273{,}632$ evaluations, $\$44.42$ full-run; $+\$2.12$ pilots):} HelpSteer2 helpfulness ($N=21{,}362$, $10{,}680$ prompt clusters), MT-Bench pairwise preferences ($2{,}575$ matched non-tie human votes across $80$ questions), and GSM8K/MATH ($21{,}288$ \texttt{gpt-4o-mini} solutions). Corrected via 5-seed offline reanalysis with prompt-cluster H\'ajek/HT PPI++ and exact without-replacement betting.
+  \item \textbf{Live Strategy~B Corpus ($26{,}994$ evaluations, $\$6.93 / \$15.00$ cap):} $1{,}500$ unique problems ($600$ math, $600$ deduplicated TriviaQA, $300$ MBPP/HumanEval executed under macOS kernel Seatbelt isolation), $3$ generators (\texttt{gpt-4o-mini}, \texttt{deepseek-v4-flash}, \texttt{gemini-2.5-flash-lite}; $4{,}499$ non-empty evaluated solutions, with \texttt{code-001316} empty on Gemini), and $6$ judges across $4$ families (adding \texttt{gpt-5-nano}, \texttt{deepseek-v4-flash-thinking}, and open-weight \texttt{qwen3-30b-a3b}). Unapproved $5\times 8$ full \texttt{v4} was never executed.
+\end{itemize}
+
+\section{Key Empirical Findings and Diagnostics}
+\begin{enumerate}
+  \item \textbf{Verification Asymmetry and Attribution:} For calibrated isotonic predictions $R(f)$, $1-\mathrm{SO} = 2\,\mathrm{MSE} + \Delta_{\mathrm{cal}}$ implies $\tau_{\mathrm{soft}} = 2b/\varepsilon_{\mathrm{soft}} < 2/\varepsilon_{\mathrm{soft}}$ algebraically (zero-parameter $R^2=0.9942$). Thus $0/54$ soft-bound violations (\texttt{H18}) and $R^2=0.9736$ largely reflect Dorner et al.'s identity rather than a new empirical law; the substantive empirical findings are which real model--domain cells achieve $\varepsilon_{\mathrm{soft}}<0.5$ ($2/54$ cells), binary Theorem~16 holding across $44/44$ valid cells, and realized linear PPI++ ESS reaching $5.17\times$ on math and $2.76\times$ on code (\texttt{H17}).
+  \item \textbf{Cross-Family Self-Auditing (\texttt{H22}):} All $9/9$ non-reasoning exact self-audit cells stay below $1.45\times$ ($\varepsilon_{\mathrm{own}} \in [1.095, 1.743]$). Residual self-audit effects are non-significant in both the preregistered regression (preregistered \texttt{FAIL}, 5-state \texttt{INCONCLUSIVE}) and endogeneity-free fixed-effects permutation tests ($p = 0.479$ on $\varepsilon_{\mathrm{soft}}$, $p = 0.377$ on $\log \tau_{\mathrm{soft}}$).
+  \item \textbf{Subjective Ceiling (\texttt{H14}) and Matched MT-Bench (\texttt{H8}):} On real HelpSteer2 disagreements ($N=23{,}652$, item-equal-weighted), the approximate Spearman--Brown consensus ceiling is $\rho_{\max}=0.8493$ ($\mathrm{ESS}_{\max}=3.59\times$, subject to trimmed-mean and adaptive-$k_i$ caveats), so \texttt{H14} fails ($55.8\% < 70\%$). On matched MT-Bench ($n=2{,}575$), \texttt{gpt-4o-mini} ($80.54\%$) outperforms \texttt{deepseek-v4-flash} ($76.31\%$; question-clustered $p=5.19\times 10^{-4}$), reversing naive tie-dropped rankings.
+  \item \textbf{Certification (\texttt{H11}, \texttt{H16}):} Fixed-accumulator without-replacement betting (\texttt{H11}) cuts $p=0.10$ audits by $8.9\%$ (Type-I $7.2\%$). On verifiable math, fixed-$n$ Edgeworth PPI++ exhibits $11.6\%$ Type-I error ($>10\%$ nominal) and breaks down under extreme residual skewness ($g=6.83$) at small $\alpha$, whereas size-matched PPI++ still retains $+15$ to $+40$~pp power over classical testing.
+  \item \textbf{Cross-Family MNAR Exhaustion:} Unparsed reasoning outputs are heavily enriched for defects in both historical \texttt{v3} DeepSeek-thinking ($454$ unparsed at $1\times 4096$, $79.1\%$ defects) and live OpenAI \texttt{gpt-5-nano} ($139$ unparsed, $138$ at $2\times 3072$ + $1$ JSON schema drift, $75.5\%$ defects). Exploratory conservative imputation ($f_{\mathrm{miss}}=1.0$) lifts math ESS substantially ($+28\%$ DeepSeek, $+71.8\%$ \texttt{gpt-5-nano}) without introducing bias, but requires pre-specification on future datasets.
+\end{enumerate}
+
+\section{Limitations}
+\begin{itemize}
+  \item \textbf{Generator \texttt{max\_tokens=1024} Truncation:} Strategy~B math generators hit the $1024$-token ceiling on $20.0\%$ of Gemini, $6.5\%$ of DeepSeek, and $6.0\%$ of GPT-4o-mini items; excluding \texttt{no\_answer} items reverses aggregate \texttt{H20} (math $\varepsilon_{\mathrm{soft}}$ shifts from $1.033$ to $1.790 >$ code $1.242$), and both reasoning judges individually show code $<$ math even end-to-end.
+  \item \textbf{Pending Human Validation:} Blinded HelpSteer2 ($156$) and Strategy~B checker ($150$) annotation packages are finalized with zero fabricated labels; correlated math checker blind spots (e.g., matrix formatting) remain possible.
+  \item \textbf{High-$\rho$ Pilot Error and Rare-Defect Ensembles:} $n=100$ pilot ESS fails $0/9$ in $\mathrm{ESS} \ge 2\times$ cells ($14\%$--$28.4\%$ error); multi-feature \texttt{xppi} ensembles slightly under-cover on rare-defect trivia ($87.8\%$ at $600$ reps).
+  \item \textbf{Non-Factorial 4-Domain Synthesis \& Simulated Workforce:} Integrating Oct 2026 \texttt{rubric} HelpSteer2 with Dec 2026 \texttt{verify} Strategy~B is exploratory (\texttt{H23} \texttt{NOT\_EXECUTED} within Strategy~B), and \texttt{H7} Dawid--Skene uses simulated annotators only.
+\end{itemize}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

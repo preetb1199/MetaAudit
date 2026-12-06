@@ -1,0 +1,1021 @@
+{
+  "dorner_algebraic_inducement": {
+    "strategy_b_54": {
+      "n_cells": 54,
+      "zero_param_identity_r2_log_2b_over_eps": 0.994233,
+      "ols_r2_log_inv_eps_only": 0.959218,
+      "ols_slope_log_inv_eps_only": 0.921377,
+      "ols_r2_log_inv_eps_plus_log_b": 0.996687,
+      "ols_coefs_eps_b_const": [
+        0.997223,
+        1.015245,
+        0.678512
+      ],
+      "tau_over_2b_over_eps_median": 0.988614,
+      "tau_over_2b_over_eps_p05_p95": [
+        0.950696,
+        1.002496
+      ],
+      "tau_over_2b_over_eps_min_max": [
+        0.897346,
+        1.00984
+      ],
+      "max_tau_over_bound_soft": 0.922334
+    },
+    "four_domain_58": {
+      "n_cells": 58,
+      "zero_param_identity_r2_log_2b_over_eps": 0.994261,
+      "ols_r2_log_inv_eps_only": 0.959308,
+      "ols_slope_log_inv_eps_only": 0.920172,
+      "ols_r2_log_inv_eps_plus_log_b": 0.996606,
+      "ols_coefs_eps_b_const": [
+        0.996367,
+        1.016159,
+        0.67955
+      ],
+      "tau_over_2b_over_eps_median": 0.990003,
+      "tau_over_2b_over_eps_p05_p95": [
+        0.951815,
+        1.002396
+      ],
+      "tau_over_2b_over_eps_min_max": [
+        0.897346,
+        1.00984
+      ],
+      "max_tau_over_bound_soft": 0.922334
+    },
+    "synthetic_arbitrary_score_null_54_cells": {
+      "r2_log_inv_eps_only": 0.963004,
+      "r2_log_inv_eps_plus_log_b": 0.994883,
+      "slope_log_inv_eps_only": 0.849195,
+      "violations_point_tau_gt_bound": 0,
+      "n_in_domain": 51
+    }
+  },
+  "endogeneity_free_h22_and_clustering": {
+    "preregistered_regression_with_twoway_se": {
+      "n": 54,
+      "k": 6,
+      "r2": 0.973575,
+      "terms": {
+        "log_inv_eps": {
+          "coef": 0.899687,
+          "se_hc1": 0.035556,
+          "se_cl_judge": 0.04346,
+          "se_cl_gen": 0.071581,
+          "se_twoway": 0.074049,
+          "t_hc1": 25.303,
+          "p_hc1_tdf": 0.0
+        },
+        "reasoning": {
+          "coef": 0.047137,
+          "se_hc1": 0.024851,
+          "se_cl_judge": 0.025878,
+          "se_cl_gen": 0.034585,
+          "se_twoway": 0.027301,
+          "t_hc1": 1.8968,
+          "p_hc1_tdf": 0.0639
+        },
+        "self_audit": {
+          "coef": -0.00836,
+          "se_hc1": 0.023995,
+          "se_cl_judge": 0.041674,
+          "se_cl_gen": 0.019891,
+          "se_twoway": 0.024498,
+          "t_hc1": -0.3484,
+          "p_hc1_tdf": 0.7291
+        },
+        "domain_math": {
+          "coef": 0.063615,
+          "se_hc1": 0.02226,
+          "se_cl_judge": 0.011487,
+          "se_cl_gen": 0.034459,
+          "se_twoway": 0.033717,
+          "t_hc1": 2.8579,
+          "p_hc1_tdf": 0.0063
+        },
+        "domain_trivia": {
+          "coef": 0.08654,
+          "se_hc1": 0.018189,
+          "se_cl_judge": 0.009417,
+          "se_cl_gen": 0.017631,
+          "se_twoway": 0.016925,
+          "t_hc1": 4.7579,
+          "p_hc1_tdf": 0.0
+        },
+        "const": {
+          "coef": 0.39438,
+          "se_hc1": 0.015606,
+          "se_cl_judge": 0.017455,
+          "se_cl_gen": 0.018067,
+          "se_twoway": 0.01909,
+          "t_hc1": 25.271,
+          "p_hc1_tdf": 0.0
+        }
+      }
+    },
+    "endogeneity_free_fe_54cells": {
+      "eps_soft_self_audit": {
+        "coef": 0.024218,
+        "se_hc1": 0.055387,
+        "se_cl_judge": 0.025904,
+        "se_cl_gen": 0.040469,
+        "se_twoway": 0.040163,
+        "t_hc1": 0.4373,
+        "p_hc1_tdf": 0.6641
+      },
+      "log_tau_soft_self_audit": {
+        "coef": -0.03875,
+        "se_hc1": 0.050858,
+        "se_cl_judge": 0.045192,
+        "se_cl_gen": 0.027405,
+        "se_twoway": 0.042204,
+        "t_hc1": -0.7619,
+        "p_hc1_tdf": 0.4503
+      },
+      "log_tau_ppi_self_audit": {
+        "coef": -0.052363,
+        "se_hc1": 0.056332,
+        "se_cl_judge": 0.045994,
+        "se_cl_gen": 0.030249,
+        "se_twoway": 0.045309,
+        "t_hc1": -0.9295,
+        "p_hc1_tdf": 0.3578
+      },
+      "r2_eps": 0.801322,
+      "r2_log_tau": 0.723058
+    },
+    "symmetric_3x3_nonreasoning_27cells_fe": {
+      "eps_soft_self_audit": {
+        "coef": 0.024218,
+        "se_hc1": 0.054778,
+        "se_cl_judge": 0.042641,
+        "se_cl_gen": 0.042641,
+        "se_twoway": 0.052157,
+        "t_hc1": 0.4421,
+        "p_hc1_tdf": 0.6634
+      },
+      "log_tau_soft_self_audit": {
+        "coef": -0.03875,
+        "se_hc1": 0.04262,
+        "se_cl_judge": 0.028876,
+        "se_cl_gen": 0.028876,
+        "se_twoway": 0.035344,
+        "t_hc1": -0.9092,
+        "p_hc1_tdf": 0.3746
+      },
+      "AG_self_audit": {
+        "coef": -0.004628,
+        "se_hc1": 0.010713,
+        "se_cl_judge": 0.004109,
+        "se_cl_gen": 0.004109,
+        "se_twoway": 0.00445,
+        "t_hc1": -0.432,
+        "p_hc1_tdf": 0.6706
+      },
+      "judge_recall_self_audit": {
+        "coef": -0.048187,
+        "se_hc1": 0.042963,
+        "se_cl_judge": 0.024814,
+        "se_cl_gen": 0.024814,
+        "se_twoway": 0.030377,
+        "t_hc1": -1.1216,
+        "p_hc1_tdf": 0.276
+      }
+    }
+  },
+  "h20_h21_subgroups": {
+    "h20_by_generator": {
+      "gen-deepseek-v4-flash": {
+        "code": 1.369,
+        "math": 1.328,
+        "trivia": 1.7818,
+        "math_lt_code": true,
+        "math_lt_code_lt_trivia": true
+      },
+      "gen-gemini-2.5-flash-lite": {
+        "code": 1.2662,
+        "math": 1.0467,
+        "trivia": 1.208,
+        "math_lt_code": true,
+        "math_lt_code_lt_trivia": false
+      },
+      "gen-gpt-4o-mini": {
+        "code": 1.2001,
+        "math": 0.777,
+        "trivia": 1.3373,
+        "math_lt_code": true,
+        "math_lt_code_lt_trivia": true
+      }
+    },
+    "h20_by_judge": {
+      "deepseek-v4-flash": {
+        "code": 1.2457,
+        "math": 1.1287,
+        "trivia": 1.2246,
+        "math_lt_code": true
+      },
+      "deepseek-v4-flash-thinking": {
+        "code": 0.5931,
+        "math": 0.7513,
+        "trivia": 0.7331,
+        "math_lt_code": false
+      },
+      "gemini-2.5-flash-lite": {
+        "code": 1.379,
+        "math": 1.0953,
+        "trivia": 1.413,
+        "math_lt_code": true
+      },
+      "gpt-4o-mini": {
+        "code": 1.2866,
+        "math": 1.1745,
+        "trivia": 1.3287,
+        "math_lt_code": true
+      },
+      "gpt-5-nano": {
+        "code": 0.7633,
+        "math": 0.8838,
+        "trivia": 1.3458,
+        "math_lt_code": false
+      },
+      "qwen3-30b-a3b": {
+        "code": 1.3813,
+        "math": 1.0603,
+        "trivia": 1.4699,
+        "math_lt_code": true
+      }
+    },
+    "h21_by_twin_and_domain": {
+      "deepseek-v4-flash-thinking_vs_deepseek-v4-flash": {
+        "code": {
+          "wins": "3/3",
+          "delta_eps_by_gen": [
+            -0.7996,
+            -0.6525,
+            -0.5993
+          ]
+        },
+        "math": {
+          "wins": "3/3",
+          "delta_eps_by_gen": [
+            -0.4532,
+            -0.3532,
+            -0.4601
+          ]
+        },
+        "trivia": {
+          "wins": "3/3",
+          "delta_eps_by_gen": [
+            -0.2636,
+            -0.277,
+            -0.5019
+          ]
+        }
+      },
+      "gpt-5-nano_vs_gpt-4o-mini": {
+        "code": {
+          "wins": "3/3",
+          "delta_eps_by_gen": [
+            -0.6372,
+            -0.5615,
+            -0.3972
+          ]
+        },
+        "math": {
+          "wins": "3/3",
+          "delta_eps_by_gen": [
+            -0.5737,
+            -0.1492,
+            -0.7091
+          ]
+        },
+        "trivia": {
+          "wins": "1/3",
+          "delta_eps_by_gen": [
+            -0.0068,
+            0.084,
+            0.0171
+          ]
+        }
+      }
+    },
+    "dataset_source_summary_top_think": [
+      {
+        "source": "gsm8k",
+        "judge": "deepseek-v4-flash",
+        "N": 741,
+        "defect_rate": 0.0661,
+        "rho": 0.3859,
+        "tau_th": 1.175
+      },
+      {
+        "source": "gsm8k",
+        "judge": "deepseek-v4-flash-thinking",
+        "N": 741,
+        "defect_rate": 0.0661,
+        "rho": 0.6262,
+        "tau_th": 1.6451
+      },
+      {
+        "source": "gsm8k",
+        "judge": "gpt-5-nano",
+        "N": 741,
+        "defect_rate": 0.0661,
+        "rho": 0.3807,
+        "tau_th": 1.1695
+      },
+      {
+        "source": "humaneval",
+        "judge": "deepseek-v4-flash",
+        "N": 116,
+        "defect_rate": 0.069,
+        "rho": 0.3426,
+        "tau_th": 1.133
+      },
+      {
+        "source": "humaneval",
+        "judge": "deepseek-v4-flash-thinking",
+        "N": 116,
+        "defect_rate": 0.069,
+        "rho": 0.9377,
+        "tau_th": 8.289
+      },
+      {
+        "source": "humaneval",
+        "judge": "gpt-5-nano",
+        "N": 116,
+        "defect_rate": 0.069,
+        "rho": 0.7791,
+        "tau_th": 2.5446
+      },
+      {
+        "source": "math",
+        "judge": "deepseek-v4-flash",
+        "N": 1059,
+        "defect_rate": 0.2748,
+        "rho": 0.6054,
+        "tau_th": 1.5785
+      },
+      {
+        "source": "math",
+        "judge": "deepseek-v4-flash-thinking",
+        "N": 1059,
+        "defect_rate": 0.2748,
+        "rho": 0.8032,
+        "tau_th": 2.8174
+      },
+      {
+        "source": "math",
+        "judge": "gpt-5-nano",
+        "N": 1059,
+        "defect_rate": 0.2748,
+        "rho": 0.6257,
+        "tau_th": 1.6433
+      },
+      {
+        "source": "mbpp",
+        "judge": "deepseek-v4-flash",
+        "N": 783,
+        "defect_rate": 0.249,
+        "rho": 0.4246,
+        "tau_th": 1.22
+      },
+      {
+        "source": "mbpp",
+        "judge": "deepseek-v4-flash-thinking",
+        "N": 783,
+        "defect_rate": 0.249,
+        "rho": 0.7648,
+        "tau_th": 2.409
+      },
+      {
+        "source": "mbpp",
+        "judge": "gpt-5-nano",
+        "N": 783,
+        "defect_rate": 0.249,
+        "rho": 0.6925,
+        "tau_th": 1.9213
+      },
+      {
+        "source": "triviaqa",
+        "judge": "deepseek-v4-flash",
+        "N": 1800,
+        "defect_rate": 0.1411,
+        "rho": 0.5116,
+        "tau_th": 1.3546
+      },
+      {
+        "source": "triviaqa",
+        "judge": "deepseek-v4-flash-thinking",
+        "N": 1800,
+        "defect_rate": 0.1411,
+        "rho": 0.7012,
+        "tau_th": 1.9672
+      },
+      {
+        "source": "triviaqa",
+        "judge": "gpt-5-nano",
+        "N": 1800,
+        "defect_rate": 0.1411,
+        "rho": 0.4126,
+        "tau_th": 1.2052
+      }
+    ]
+  },
+  "generator_truncation_fairness": {
+    "by_generator": [
+      {
+        "generator": "gen-deepseek-v4-flash",
+        "N_math": 600,
+        "n_no_answer": 39,
+        "no_answer_rate": 0.065,
+        "n_no_answer_hit_1024": 39,
+        "pct_no_answer_hit_1024": 1.0,
+        "n_no_answer_with_unextracted_candidate": 26,
+        "no_answer_defect_rate": 1.0,
+        "end_to_end_defect_rate": 0.11,
+        "answered_only_defect_rate": 0.0481,
+        "share_of_defects_from_no_answer": 0.5909,
+        "median_tout_no_answer": 1024.0,
+        "median_tout_answered": 175.0
+      },
+      {
+        "generator": "gen-gemini-2.5-flash-lite",
+        "N_math": 600,
+        "n_no_answer": 120,
+        "no_answer_rate": 0.2,
+        "n_no_answer_hit_1024": 83,
+        "pct_no_answer_hit_1024": 0.6917,
+        "n_no_answer_with_unextracted_candidate": 89,
+        "no_answer_defect_rate": 1.0,
+        "end_to_end_defect_rate": 0.26,
+        "answered_only_defect_rate": 0.075,
+        "share_of_defects_from_no_answer": 0.7692,
+        "median_tout_no_answer": 1021.0,
+        "median_tout_answered": 403.5
+      },
+      {
+        "generator": "gen-gpt-4o-mini",
+        "N_math": 600,
+        "n_no_answer": 36,
+        "no_answer_rate": 0.06,
+        "n_no_answer_hit_1024": 36,
+        "pct_no_answer_hit_1024": 1.0,
+        "n_no_answer_with_unextracted_candidate": 30,
+        "no_answer_defect_rate": 1.0,
+        "end_to_end_defect_rate": 0.1967,
+        "answered_only_defect_rate": 0.1454,
+        "share_of_defects_from_no_answer": 0.3051,
+        "median_tout_no_answer": 1024.0,
+        "median_tout_answered": 364.0
+      }
+    ],
+    "median_math_eps_e2e": 1.0331,
+    "median_math_eps_answered_only": 1.7904,
+    "gemini_math_deepseek_thinking_e2e_vs_ans": [
+      {
+        "generator": "gen-gemini-2.5-flash-lite",
+        "judge": "deepseek-v4-flash-thinking",
+        "N_e2e": 600,
+        "N_ans": 480,
+        "defect_e2e": 0.26,
+        "defect_ans": 0.075,
+        "eps_e2e": 0.7777,
+        "eps_ans": 1.518,
+        "tau_e2e": 1.8717,
+        "tau_ans": 1.2026,
+        "recall_e2e": 0.5641,
+        "recall_ans": 0.2222,
+        "judge_flag_rate_on_no_answer": 0.6667
+      }
+    ],
+    "gpt4o_math_deepseek_thinking_e2e_vs_ans": [
+      {
+        "generator": "gen-gpt-4o-mini",
+        "judge": "deepseek-v4-flash-thinking",
+        "N_e2e": 600,
+        "N_ans": 564,
+        "defect_e2e": 0.1967,
+        "defect_ans": 0.1454,
+        "eps_e2e": 0.2777,
+        "eps_ans": 0.3356,
+        "tau_e2e": 5.7455,
+        "tau_ans": 5.0984,
+        "recall_e2e": 0.8644,
+        "recall_ans": 0.8415,
+        "judge_flag_rate_on_no_answer": 0.9167
+      }
+    ]
+  },
+  "mnar_confirmatory_and_sweep": {
+    "cache_empty_text_tout_distribution": [
+      {
+        "tout": 1536,
+        "count": 592
+      },
+      {
+        "tout": 3072,
+        "count": 138
+      },
+      {
+        "tout": 4096,
+        "count": 90
+      },
+      {
+        "tout": 8192,
+        "count": 22
+      },
+      {
+        "tout": 1,
+        "count": 1
+      }
+    ],
+    "confirmatory_math_gpt4o_sweep": [
+      {
+        "domain": "math",
+        "generator": "gen-gpt-4o-mini",
+        "N_conf": 550,
+        "n_unparsed_conf": 50,
+        "unparsed_defect_rate_conf": 0.8,
+        "f_miss": "mean",
+        "bias": 0.00121,
+        "coverage": 0.8925,
+        "ess_se": 1.9397,
+        "ess_mse": 1.9772
+      },
+      {
+        "domain": "math",
+        "generator": "gen-gpt-4o-mini",
+        "N_conf": 550,
+        "n_unparsed_conf": 50,
+        "unparsed_defect_rate_conf": 0.8,
+        "f_miss": "0.00",
+        "bias": 0.00026,
+        "coverage": 0.88,
+        "ess_se": 1.7146,
+        "ess_mse": 1.6313
+      },
+      {
+        "domain": "math",
+        "generator": "gen-gpt-4o-mini",
+        "N_conf": 550,
+        "n_unparsed_conf": 50,
+        "unparsed_defect_rate_conf": 0.8,
+        "f_miss": "0.25",
+        "bias": 0.00093,
+        "coverage": 0.885,
+        "ess_se": 2.3331,
+        "ess_mse": 2.2521
+      },
+      {
+        "domain": "math",
+        "generator": "gen-gpt-4o-mini",
+        "N_conf": 550,
+        "n_unparsed_conf": 50,
+        "unparsed_defect_rate_conf": 0.8,
+        "f_miss": "0.50",
+        "bias": -0.00036,
+        "coverage": 0.9,
+        "ess_se": 3.1181,
+        "ess_mse": 2.9104
+      },
+      {
+        "domain": "math",
+        "generator": "gen-gpt-4o-mini",
+        "N_conf": 550,
+        "n_unparsed_conf": 50,
+        "unparsed_defect_rate_conf": 0.8,
+        "f_miss": "0.75",
+        "bias": 0.00105,
+        "coverage": 0.9075,
+        "ess_se": 3.3466,
+        "ess_mse": 3.4701
+      },
+      {
+        "domain": "math",
+        "generator": "gen-gpt-4o-mini",
+        "N_conf": 550,
+        "n_unparsed_conf": 50,
+        "unparsed_defect_rate_conf": 0.8,
+        "f_miss": "1.00",
+        "bias": 0.0002,
+        "coverage": 0.875,
+        "ess_se": 3.3017,
+        "ess_mse": 3.3498
+      }
+    ],
+    "confirmatory_math_deepseek_sweep": [
+      {
+        "domain": "math",
+        "generator": "gen-deepseek-v4-flash",
+        "N_conf": 550,
+        "n_unparsed_conf": 17,
+        "unparsed_defect_rate_conf": 0.7647,
+        "f_miss": "mean",
+        "bias": -0.00166,
+        "coverage": 0.88,
+        "ess_se": 1.4219,
+        "ess_mse": 1.3435
+      },
+      {
+        "domain": "math",
+        "generator": "gen-deepseek-v4-flash",
+        "N_conf": 550,
+        "n_unparsed_conf": 17,
+        "unparsed_defect_rate_conf": 0.7647,
+        "f_miss": "0.00",
+        "bias": -0.00038,
+        "coverage": 0.87,
+        "ess_se": 1.3644,
+        "ess_mse": 1.2068
+      },
+      {
+        "domain": "math",
+        "generator": "gen-deepseek-v4-flash",
+        "N_conf": 550,
+        "n_unparsed_conf": 17,
+        "unparsed_defect_rate_conf": 0.7647,
+        "f_miss": "0.25",
+        "bias": 0.00028,
+        "coverage": 0.895,
+        "ess_se": 1.5253,
+        "ess_mse": 1.5549
+      },
+      {
+        "domain": "math",
+        "generator": "gen-deepseek-v4-flash",
+        "N_conf": 550,
+        "n_unparsed_conf": 17,
+        "unparsed_defect_rate_conf": 0.7647,
+        "f_miss": "0.50",
+        "bias": 0.00104,
+        "coverage": 0.8625,
+        "ess_se": 1.6489,
+        "ess_mse": 1.396
+      },
+      {
+        "domain": "math",
+        "generator": "gen-deepseek-v4-flash",
+        "N_conf": 550,
+        "n_unparsed_conf": 17,
+        "unparsed_defect_rate_conf": 0.7647,
+        "f_miss": "0.75",
+        "bias": 0.00072,
+        "coverage": 0.8675,
+        "ess_se": 1.6669,
+        "ess_mse": 1.5603
+      },
+      {
+        "domain": "math",
+        "generator": "gen-deepseek-v4-flash",
+        "N_conf": 550,
+        "n_unparsed_conf": 17,
+        "unparsed_defect_rate_conf": 0.7647,
+        "f_miss": "1.00",
+        "bias": 0.00253,
+        "coverage": 0.8875,
+        "ess_se": 1.6646,
+        "ess_mse": 1.5624
+      }
+    ],
+    "confirmatory_math_gemini_sweep": [
+      {
+        "domain": "math",
+        "generator": "gen-gemini-2.5-flash-lite",
+        "N_conf": 550,
+        "n_unparsed_conf": 20,
+        "unparsed_defect_rate_conf": 1.0,
+        "f_miss": "mean",
+        "bias": -0.00033,
+        "coverage": 0.885,
+        "ess_se": 1.4096,
+        "ess_mse": 1.2712
+      },
+      {
+        "domain": "math",
+        "generator": "gen-gemini-2.5-flash-lite",
+        "N_conf": 550,
+        "n_unparsed_conf": 20,
+        "unparsed_defect_rate_conf": 1.0,
+        "f_miss": "0.00",
+        "bias": 0.00132,
+        "coverage": 0.915,
+        "ess_se": 1.3564,
+        "ess_mse": 1.4941
+      },
+      {
+        "domain": "math",
+        "generator": "gen-gemini-2.5-flash-lite",
+        "N_conf": 550,
+        "n_unparsed_conf": 20,
+        "unparsed_defect_rate_conf": 1.0,
+        "f_miss": "0.25",
+        "bias": 0.00153,
+        "coverage": 0.91,
+        "ess_se": 1.4694,
+        "ess_mse": 1.468
+      },
+      {
+        "domain": "math",
+        "generator": "gen-gemini-2.5-flash-lite",
+        "N_conf": 550,
+        "n_unparsed_conf": 20,
+        "unparsed_defect_rate_conf": 1.0,
+        "f_miss": "0.50",
+        "bias": -0.002,
+        "coverage": 0.92,
+        "ess_se": 1.5805,
+        "ess_mse": 1.8341
+      },
+      {
+        "domain": "math",
+        "generator": "gen-gemini-2.5-flash-lite",
+        "N_conf": 550,
+        "n_unparsed_conf": 20,
+        "unparsed_defect_rate_conf": 1.0,
+        "f_miss": "0.75",
+        "bias": 0.00098,
+        "coverage": 0.93,
+        "ess_se": 1.6126,
+        "ess_mse": 1.7785
+      },
+      {
+        "domain": "math",
+        "generator": "gen-gemini-2.5-flash-lite",
+        "N_conf": 550,
+        "n_unparsed_conf": 20,
+        "unparsed_defect_rate_conf": 1.0,
+        "f_miss": "1.00",
+        "bias": 0.0008,
+        "coverage": 0.9,
+        "ess_se": 1.6401,
+        "ess_mse": 1.567
+      }
+    ]
+  },
+  "ground_truth_uncertainty": {
+    "sensitivity_rows": [
+      {
+        "domain": "math",
+        "generator": "gen-gpt-4o-mini",
+        "judge": "deepseek-v4-flash-thinking",
+        "checker_flip_rate": 0.0,
+        "mean_defect_rate": 0.1967,
+        "mean_tau_th": 5.7537,
+        "p10_tau_th": 5.7537,
+        "mean_eps_approx": 0.2792
+      },
+      {
+        "domain": "math",
+        "generator": "gen-gpt-4o-mini",
+        "judge": "deepseek-v4-flash-thinking",
+        "checker_flip_rate": 0.005,
+        "mean_defect_rate": 0.1997,
+        "mean_tau_th": 4.9716,
+        "p10_tau_th": 4.4929,
+        "mean_eps_approx": 0.3239
+      },
+      {
+        "domain": "math",
+        "generator": "gen-gpt-4o-mini",
+        "judge": "deepseek-v4-flash-thinking",
+        "checker_flip_rate": 0.01,
+        "mean_defect_rate": 0.2037,
+        "mean_tau_th": 4.5351,
+        "p10_tau_th": 3.9287,
+        "mean_eps_approx": 0.3548
+      },
+      {
+        "domain": "math",
+        "generator": "gen-gpt-4o-mini",
+        "judge": "deepseek-v4-flash-thinking",
+        "checker_flip_rate": 0.02,
+        "mean_defect_rate": 0.2108,
+        "mean_tau_th": 3.6927,
+        "p10_tau_th": 3.1941,
+        "mean_eps_approx": 0.4321
+      },
+      {
+        "domain": "math",
+        "generator": "gen-gpt-4o-mini",
+        "judge": "deepseek-v4-flash-thinking",
+        "checker_flip_rate": 0.05,
+        "mean_defect_rate": 0.2246,
+        "mean_tau_th": 2.5888,
+        "p10_tau_th": 2.288,
+        "mean_eps_approx": 0.6049
+      },
+      {
+        "domain": "code",
+        "generator": "gen-deepseek-v4-flash",
+        "judge": "deepseek-v4-flash-thinking",
+        "checker_flip_rate": 0.0,
+        "mean_defect_rate": 0.17,
+        "mean_tau_th": 3.0542,
+        "p10_tau_th": 3.0542,
+        "mean_eps_approx": 0.5435
+      },
+      {
+        "domain": "code",
+        "generator": "gen-deepseek-v4-flash",
+        "judge": "deepseek-v4-flash-thinking",
+        "checker_flip_rate": 0.005,
+        "mean_defect_rate": 0.173,
+        "mean_tau_th": 2.8798,
+        "p10_tau_th": 2.7118,
+        "mean_eps_approx": 0.576
+      },
+      {
+        "domain": "code",
+        "generator": "gen-deepseek-v4-flash",
+        "judge": "deepseek-v4-flash-thinking",
+        "checker_flip_rate": 0.01,
+        "mean_defect_rate": 0.1762,
+        "mean_tau_th": 2.6722,
+        "p10_tau_th": 2.4193,
+        "mean_eps_approx": 0.6197
+      },
+      {
+        "domain": "code",
+        "generator": "gen-deepseek-v4-flash",
+        "judge": "deepseek-v4-flash-thinking",
+        "checker_flip_rate": 0.02,
+        "mean_defect_rate": 0.1863,
+        "mean_tau_th": 2.3609,
+        "p10_tau_th": 2.0995,
+        "mean_eps_approx": 0.6945
+      },
+      {
+        "domain": "code",
+        "generator": "gen-deepseek-v4-flash",
+        "judge": "deepseek-v4-flash-thinking",
+        "checker_flip_rate": 0.05,
+        "mean_defect_rate": 0.2025,
+        "mean_tau_th": 1.9615,
+        "p10_tau_th": 1.7471,
+        "mean_eps_approx": 0.8183
+      },
+      {
+        "domain": "trivia",
+        "generator": "gen-gpt-4o-mini",
+        "judge": "deepseek-v4-flash-thinking",
+        "checker_flip_rate": 0.0,
+        "mean_defect_rate": 0.175,
+        "mean_tau_th": 2.2747,
+        "p10_tau_th": 2.2747,
+        "mean_eps_approx": 0.7254
+      },
+      {
+        "domain": "trivia",
+        "generator": "gen-gpt-4o-mini",
+        "judge": "deepseek-v4-flash-thinking",
+        "checker_flip_rate": 0.005,
+        "mean_defect_rate": 0.1781,
+        "mean_tau_th": 2.194,
+        "p10_tau_th": 2.1228,
+        "mean_eps_approx": 0.75
+      },
+      {
+        "domain": "trivia",
+        "generator": "gen-gpt-4o-mini",
+        "judge": "deepseek-v4-flash-thinking",
+        "checker_flip_rate": 0.01,
+        "mean_defect_rate": 0.1817,
+        "mean_tau_th": 2.0851,
+        "p10_tau_th": 2.0039,
+        "mean_eps_approx": 0.7857
+      },
+      {
+        "domain": "trivia",
+        "generator": "gen-gpt-4o-mini",
+        "judge": "deepseek-v4-flash-thinking",
+        "checker_flip_rate": 0.02,
+        "mean_defect_rate": 0.1883,
+        "mean_tau_th": 1.959,
+        "p10_tau_th": 1.8284,
+        "mean_eps_approx": 0.8303
+      },
+      {
+        "domain": "trivia",
+        "generator": "gen-gpt-4o-mini",
+        "judge": "deepseek-v4-flash-thinking",
+        "checker_flip_rate": 0.05,
+        "mean_defect_rate": 0.2075,
+        "mean_tau_th": 1.6632,
+        "p10_tau_th": 1.5899,
+        "mean_eps_approx": 0.9546
+      }
+    ]
+  },
+  "matched_type1_and_coverage": {
+    "cells_below_88pct_coverage": [
+      {
+        "domain": "code",
+        "generator": "gen-deepseek-v4-flash",
+        "judge": "qwen3-30b-a3b",
+        "N": 300,
+        "n_audit": 75,
+        "defect_rate": 0.17,
+        "coverage_ppi": 0.866,
+        "tau_observed_ppi": 1.1406594247918247
+      },
+      {
+        "domain": "code",
+        "generator": "gen-gemini-2.5-flash-lite",
+        "judge": "deepseek-v4-flash-thinking",
+        "N": 299,
+        "n_audit": 74,
+        "defect_rate": 0.254180602006689,
+        "coverage_ppi": 0.87,
+        "tau_observed_ppi": 2.3867644752783623
+      },
+      {
+        "domain": "code",
+        "generator": "gen-gpt-4o-mini",
+        "judge": "gpt-5-nano",
+        "N": 300,
+        "n_audit": 75,
+        "defect_rate": 0.2533333333333334,
+        "coverage_ppi": 0.878,
+        "tau_observed_ppi": 1.8612153902661448
+      },
+      {
+        "domain": "code",
+        "generator": "gen-gpt-4o-mini",
+        "judge": "qwen3-30b-a3b",
+        "N": 300,
+        "n_audit": 75,
+        "defect_rate": 0.2533333333333334,
+        "coverage_ppi": 0.876,
+        "tau_observed_ppi": 1.1581499603416778
+      },
+      {
+        "domain": "math",
+        "generator": "gen-gpt-4o-mini",
+        "judge": "qwen3-30b-a3b",
+        "N": 600,
+        "n_audit": 150,
+        "defect_rate": 0.1966666666666666,
+        "coverage_ppi": 0.876,
+        "tau_observed_ppi": 1.7386589625974966
+      },
+      {
+        "domain": "trivia",
+        "generator": "gen-gemini-2.5-flash-lite",
+        "judge": "gpt-5-nano",
+        "N": 600,
+        "n_audit": 150,
+        "defect_rate": 0.17,
+        "coverage_ppi": 0.878,
+        "tau_observed_ppi": 1.3120716351469428
+      },
+      {
+        "domain": "trivia",
+        "generator": "gen-gpt-4o-mini",
+        "judge": "gpt-5-nano",
+        "N": 600,
+        "n_audit": 150,
+        "defect_rate": 0.175,
+        "coverage_ppi": 0.878,
+        "tau_observed_ppi": 1.2375572379440531
+      }
+    ],
+    "n_cells_below_88pct": 7,
+    "mean_coverage_54_cells": 0.89685,
+    "min_max_coverage_54_cells": [
+      0.866,
+      0.93
+    ],
+    "size_matched_certification_2000reps_math_ds_thinking": [
+      {
+        "method": "classical_t",
+        "nominal_z10_type1": 0.104,
+        "nominal_z10_power": 0.9125,
+        "size_matched_10pct_cutoff": 1.5937,
+        "size_matched_10pct_power": 0.8485,
+        "size_matched_5pct_cutoff": 1.9967,
+        "size_matched_5pct_power": 0.812
+      },
+      {
+        "method": "ppi_pp_t",
+        "nominal_z10_type1": 0.174,
+        "nominal_z10_power": 1.0,
+        "size_matched_10pct_cutoff": 1.9066,
+        "size_matched_10pct_power": 0.9995,
+        "size_matched_5pct_cutoff": 2.7217,
+        "size_matched_5pct_power": 0.9975
+      },
+      {
+        "method": "ppi_pp_ec_t",
+        "nominal_z10_type1": 0.126,
+        "nominal_z10_power": 1.0,
+        "size_matched_10pct_cutoff": 1.5649,
+        "size_matched_10pct_power": 1.0,
+        "size_matched_5pct_cutoff": 2.2775,
+        "size_matched_5pct_power": 0.999
+      }
+    ],
+    "mtbench_verified_snapshot": {}
+  }
+}

@@ -1,0 +1,56 @@
+# Strategy B — Focused Low-Cost Live Validation (Approved Scope, NO GPT-5.4-mini)
+# Hard aggregate cap: $15.00 across pilot_b + strategy_b (shared campaign_budget.sqlite & cache.sqlite).
+# Scope: 600 math + 600 trivia + 300 code = 1,500 problems x 3 generators (4,500 solutions) x 5 core judges (22,500 judgments).
+# Evaluates H18-H23 (incl. 3-family self-audit diagonal: OpenAI, DeepSeek, Qwen) with zero host code execution.
+run_name: strategy_b
+seed: 20261205
+budget_usd: 15.0
+budget_ledger_path: results/strategy_b/campaign_budget.sqlite
+cache_path: results/strategy_b/cache.sqlite
+data: {source: hf, helpsteer2_max_items: 200, mtbench_max_pairs: 50}
+protocols: [rubric]
+primary: {judge: gpt-4o-mini, protocol: rubric}
+manipulation: {enabled: false}
+mtbench: {enabled: false}
+sequential: {enabled: false}
+meta_audit: {enabled: false}
+
+judges:
+  - {name: gpt-4o-mini, model: gpt-4o-mini, role: weak, api_key_env: OPENAI_API_KEY, logprobs: true,
+     price_in: 0.15, price_out: 0.60, max_workers: 24, helpsteer2: false}
+  - {name: deepseek-v4-flash, model: deepseek-v4-flash, role: weak, base_url: "https://api.deepseek.com",
+     api_key_env: DEEPSEEK_API_KEY, logprobs: true, price_in: 0.30, price_out: 1.20, max_workers: 24,
+     extra_body: {thinking: {type: disabled}}, helpsteer2: false}
+  - {name: deepseek-v4-flash-thinking, model: deepseek-v4-flash, role: strong, reasoning: true,
+     reasoning_twin: deepseek-v4-flash, base_url: "https://api.deepseek.com", api_key_env: DEEPSEEK_API_KEY,
+     logprobs: false, max_tokens: 6144, est_out_tokens: 1400, price_in: 0.30, price_out: 1.20, max_workers: 32,
+     extra_body: {thinking: {type: enabled}}, helpsteer2: false}
+  - {name: gpt-4.1-mini, model: gpt-4.1-mini, role: strong, api_key_env: OPENAI_API_KEY, logprobs: true,
+     price_in: 0.40, price_out: 1.60, max_workers: 24, helpsteer2: false}
+  - {name: qwen2.5-7b, model: Qwen/Qwen2.5-7B-Instruct, role: weak, base_url: "https://api.deepinfra.com/v1/openai",
+     api_key_env: DEEPINFRA_API_KEY, logprobs: true, price_in: 0.04, price_out: 0.10, max_workers: 24, helpsteer2: false}
+
+verifiable:
+  enabled: true
+  domains: [math, trivia, code]
+  math_max_items: 600
+  trivia_max_items: 600
+  code_max_items: 300
+  code_sandbox: auto
+  allow_unsafe_host_exec: false
+  bootstrap_B: 300
+  law_reps: 500
+  law_n: 150
+  generators:
+    - {name: gen-gpt-4o-mini, model: gpt-4o-mini, api_key_env: OPENAI_API_KEY, temperature: 0.7, max_tokens: 1024,
+       price_in: 0.15, price_out: 0.60, est_out_tokens: 500, max_workers: 24}
+    - {name: gen-deepseek-v4-flash, model: deepseek-v4-flash, base_url: "https://api.deepseek.com",
+       api_key_env: DEEPSEEK_API_KEY, temperature: 0.7, max_tokens: 1024, price_in: 0.30, price_out: 1.20,
+       est_out_tokens: 550, max_workers: 24, extra_body: {thinking: {type: disabled}}}
+    - {name: gen-qwen2.5-7b, model: Qwen/Qwen2.5-7B-Instruct, base_url: "https://api.deepinfra.com/v1/openai",
+       api_key_env: DEEPINFRA_API_KEY, temperature: 0.7, max_tokens: 1024, price_in: 0.04, price_out: 0.10,
+       est_out_tokens: 550, max_workers: 24}
+
+audit: {n_grid: [50, 100, 150], reps: 500}
+certification: {batch_size: 400, n_audit: 100, reps: 500, p_grid: [0.05, 0.10, 0.15, 0.25]}
+bootstrap_B: 300

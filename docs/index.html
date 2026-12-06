@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MetaAudit v4.0 — Statistically Reliable LLM-as-a-Judge Evaluation</title>
+  <meta name="description" content="MetaAudit v4.0.0 is an independently audited research framework investigating LLM-as-a-judge bias, finite-population prediction-powered inference (PPI++), size-matched certification, and MNAR reasoning failures.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">MetaAudit <span>v4.0.0 Research Baseline</span></a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#findings">Key Findings</a>
+        <a href="#figures">Figures</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#reproduce">Reproduce</a>
+        <a href="#author">Author</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="pill-row">
+        <span class="pill pill-navy">LLM Evaluation &amp; Statistics &middot; Frozen Baseline v4.0.0</span>
+        <span class="pill pill-teal">MIT Code &middot; Python 3.10–3.12 CI</span>
+        <span class="pill pill-amber">Independently Audited &middot; Human Annotation Pending</span>
+      </div>
+      <h1>MetaAudit: Statistically Reliable and Cost-Efficient LLM-as-a-Judge Evaluation</h1>
+      <p class="subtitle">
+        Finite-population prediction-powered inference (PPI++), cluster-aware uncertainty quantification,
+        size-matched lot certification, anytime-valid sequential testing, and forensic failure auditing
+        across four domains and four model families.
+      </p>
+      <p class="author-line">
+        <a href="https://www.preet-baxi.com/">Preet Baxi</a> &middot; Frozen Audited Baseline &middot; December 2026
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/preetb1199/MetaAudit">GitHub Repository</a>
+        <a class="btn btn-secondary" href="METAAUDIT_RESEARCH_OVERVIEW.pdf">1-Page Overview (PDF)</a>
+        <a class="btn btn-secondary" href="https://github.com/preetb1199/MetaAudit/blob/main/docs/MATHEMATICS.md">Mathematical Foundations</a>
+        <a class="btn btn-secondary" href="https://github.com/preetb1199/MetaAudit/releases/tag/v4.0.0">Release v4.0.0</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="stat-strip">
+    <div class="stat-card">
+      <div class="stat-value">26,994</div>
+      <div class="stat-label">Live Strategy B Judgments<br>(1,500 Problems &middot; n<sub>eff</sub> = 3,989)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">273,632</div>
+      <div class="stat-label">Integrated v2/v3 Evaluations<br>(21,362 HS2 &middot; 21,288 Math)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">4 Families</div>
+      <div class="stat-label">OpenAI &middot; DeepSeek &middot; Gemini &middot; Qwen3<br>(3 Generators &times; 6 Judges Live)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">89 / 89</div>
+      <div class="stat-label">Automated Tests Verified<br>(88 CI Portable + 1 macOS Seatbelt)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">$6.93</div>
+      <div class="stat-label">Live Strategy B API Spend<br>($53.47 Cumulative All-In)</div>
+    </div>
+  </div>
+
+  <main>
+    <section id="overview">
+      <h2>Research Overview &amp; Scientific Motivation</h2>
+      <p>
+        Automated LLM-as-a-judge pipelines can grade tens of thousands of model outputs at negligible API cost,
+        yet <strong>judge-only averages carry systematic bias that never vanishes with scale</strong>. On NVIDIA's
+        HelpSteer2 dataset (21,362 human-rated responses), <code>gpt-4o-mini</code> estimates a 9.2% defect rate
+        against the 17.5% human consensus (&minus;8.3 pp bias and 0% judge-only 90% confidence interval coverage).
+      </p>
+      <p>
+        <strong>MetaAudit</strong> investigates how design-based finite-population <strong>Prediction-Powered Inference (PPI++)</strong>,
+        cluster-grouped cross-fitted ensembles (<code>xPPI</code>), size-matched one-sided certification, and anytime-valid
+        without-replacement (WoR) sequential betting combine cheap full-population LLM proxy scores with small random
+        reference audits—while systematically auditing real-world failure modes including self-auditing parity,
+        generator truncation confounds, missing-not-at-random (MNAR) reasoning-token exhaustion, extreme residual
+        skewness, and automated-checker blind spots.
+      </p>
+      <div class="callout callout-warn">
+        <strong>Publication &amp; Attribution Notice:</strong> MetaAudit <code>v4.0.0</code> is an independently audited,
+        frozen open-source research baseline—<strong>not</strong> an accepted ACL, ICML, NeurIPS, or ICLR conference paper.
+        Core estimators and theoretical limits belong to published prior work (Angelopoulos et al. 2023/2024; Dorner et al.
+        ICLR 2025; Zrnic &amp; Cand&egrave;s 2024; Waudby-Smith &amp; Ramdas 2024; Hall 1992). Blinded human and checker
+        annotation queues are built and verified, with primary human collection currently <strong>pending</strong>.
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>Architecture &amp; Statistical Pipeline</h2>
+      <div class="figure-card">
+        <img src="figures/fig01_architecture_pipeline.png" alt="MetaAudit v4.0.0 end-to-end statistical auditing architecture">
+        <div class="figure-caption">
+          <strong>Figure 1 — MetaAudit v4.0.0 Architecture.</strong> Resumable 6-stage pipeline with SQLite response
+          caching, WAL budget enforcement, kernel-isolated generated-code verification (macOS Seatbelt / non-root Docker),
+          and design-based finite-population statistical inference.
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig01_architecture_pipeline.png">PNG (300 DPI)</a>
+          <a href="figures/svg/fig01_architecture_pipeline.svg">SVG</a>
+          <a href="figures/pdf/fig01_architecture_pipeline.pdf">PDF</a>
+          <a href="https://github.com/preetb1199/MetaAudit/blob/main/docs/ARCHITECTURE.md">Architecture Docs &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="findings">
+      <h2>Strongest Independently Verified Findings</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-tag">Validity &amp; Budgets (HelpSteer2)</div>
+          <h3>Valid CIs &amp; 25.3% Fewer Audits</h3>
+          <p>
+            5-seed SRS-WOR PPI++ restores <strong>88.6–90.2%</strong> coverage at 90% nominal (n &ge; 100) vs.
+            <strong>0%</strong> judge-only; prompt-cluster H&aacute;jek PPI++ restores <strong>89.6–91.0%</strong>.
+            Modeled FPC-exact 4-judge <code>xPPI</code> cuts &plusmn;2 pp audits from <strong>942 &rarr; 703</strong> (&minus;238 labels, $16.99 API).
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Certification &amp; Sequential</div>
+          <h3>+40.3 pp Size-Matched Power</h3>
+          <p>
+            At exact matched <strong>5% Type-I error</strong> against randomized exact hypergeometric testing,
+            <code>ppi_pp</code> gains <strong>+40.3 pp</strong> power on Math (89.8% vs. 49.5%) and
+            <strong>+3.2 pp</strong> on HelpSteer2. Fixed WoR sequential betting cuts p = 0.10 audits
+            <strong>226.0 &rarr; 205.9</strong> (&minus;8.9% WoR; Type-I &le; 7.2%).
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Cross-Family Self-Audit</div>
+          <h3>9/9 Non-Reasoning Cells &lt; 1.45&times;</h3>
+          <p>
+            Across OpenAI, DeepSeek, and Gemini generators, all <strong>9/9</strong> non-reasoning self-audit cells
+            stall below 1.45&times; (&epsilon;<sub>own</sub> &ge; 1.10). Endogeneity-free FE + 5k Freedman&ndash;Lane
+            finds no significant extra self-audit penalty (<code>H22</code>: p = 0.377&ndash;0.479; inconclusive).
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag warn">Critical Confound Discovery</div>
+          <h3>Truncation Reverses Aggregate H20</h3>
+          <p>
+            <code>max_tokens = 1024</code> caused 30.5–76.9% of Strategy B math defects via <code>no_answer</code>
+            truncation. Excluding truncated items reverses aggregate <code>H20</code> (Math median &epsilon;:
+            <strong>1.03 &rarr; 1.79</strong>), while <code>gen-gpt-4o-mini</code> retains genuine <strong>5.10&times;</strong> / <strong>3.01&times;</strong> answered-only gains.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Cross-Family MNAR Forensics</div>
+          <h3>Exhaustion Signals Defects</h3>
+          <p>
+            Unparsed reasoning responses carry <strong>2.5&times;–5.6&times;</strong> higher defect rates: v3 DeepSeek-thinking
+            79.1% vs. 17.1% (453/454 at 1&times;4096 + 1 early stop); Strategy B <code>gpt-5-nano</code> 75.5% overall / 85.4% math
+            (138/139 at 2&times;3072 + 1 JSON schema drift). Exploratory <code>f_miss = 0.75</code> lifts Math ESS 1.94&times; &rarr; 3.35&times;.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag warn">Negative Results &amp; MT-Bench</div>
+          <h3>Failure Modes Exposed</h3>
+          <p>
+            Active sampling underperformed SRS (<strong>0.82&times;</strong>); <code>H13</code> pilot sizing failed on
+            <strong>0/9</strong> high-&rho; cells (14.0–28.4% error); <strong>5/54</strong> cells have infinite breakeven;
+            matched-denominator MT-Bench (n = 2,575, G = 80) reversed tie-dropped rank (<strong>GPT 80.54% &gt; DeepSeek 76.31%</strong>, p = 5.2&times;10<sup>&minus;4</sup>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="figures">
+      <h2>Audited Scientific Figures (Deterministically Regenerated)</h2>
+      <p>
+        All figures below are generated offline from permitted public aggregate tables in <code>published_results/</code>
+        via <code>python scripts/regenerate_public_figures.py</code> (0 API calls) and explicitly mark theoretical attribution boundaries.
+      </p>
+
+      <div class="figure-card">
+        <img src="figures/fig02_bias_coverage_budget.png" alt="HelpSteer2 bias, cluster coverage, and FPC human budgets" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 2 — HelpSteer2 Bias, Prompt-Cluster Coverage &amp; FPC Audit Budgets.</strong>
+          Systematic judge-only bias (&minus;8.3 pp), cluster-adjusted H&aacute;jek PPI++ coverage restoration across 5 seeds,
+          and modeled FPC-exact human audit requirements for &plusmn;2 pp precision (942 &rarr; 703).
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig02_bias_coverage_budget.png">PNG</a>
+          <a href="figures/svg/fig02_bias_coverage_budget.svg">SVG</a>
+          <a href="figures/pdf/fig02_bias_coverage_budget.pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="figures/fig03_dorner_frontier_and_inducement.png" alt="Four-domain realized PPI++ frontier and Dorner algebraic inducement proof" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 3 — Audited Four-Domain Frontier &amp; Mathematical Attribution Boundary.</strong>
+          Left: non-circular empirical check of realized linear &tau;<sub>obs</sub> vs. 1/&epsilon;<sub>soft</sub> (R&sup2; = 0.900;
+          cross-run HelpSteer2 + Strategy B). Right: Task 3 proof that calibrated soft &tau;<sub>soft</sub> follows
+          the zero-parameter algebraic identity 2b/&epsilon;<sub>soft</sub> (R&sup2; = 0.9942; synthetic noise gives R&sup2; = 0.963).
+          Binary Dorner et al. (ICLR 2025) Theorem 16 holds on 48/48 valid cells.
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig03_dorner_frontier_and_inducement.png">PNG</a>
+          <a href="figures/svg/fig03_dorner_frontier_and_inducement.svg">SVG</a>
+          <a href="figures/pdf/fig03_dorner_frontier_and_inducement.pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="figures/fig04_truncation_sensitivity_and_domain_subgroups.png" alt="Generator max_tokens=1024 truncation confound and benchmark disaggregation" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 4 — Generator Truncation Sensitivity &amp; Benchmark Subgroups.</strong>
+          Excluding <code>max_tokens = 1024</code> unanswered math items reverses aggregate <code>H20</code>
+          (&epsilon;: 1.03 &rarr; 1.79) and collapses DeepSeek/Gemini math to 1.00–1.20&times;, while
+          <code>gen-gpt-4o-mini</code> retains 5.10&times; / 3.01&times; answered-only gains.
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig04_truncation_sensitivity_and_domain_subgroups.png">PNG</a>
+          <a href="figures/svg/fig04_truncation_sensitivity_and_domain_subgroups.svg">SVG</a>
+          <a href="figures/pdf/fig04_truncation_sensitivity_and_domain_subgroups.pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="figures/fig05_cross_family_self_audit_matrix.png" alt="Cross-family self-audit matrix of realized PPI++ efficiency" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 5 — Cross-Family Self-Audit Matrix (54 Live Strategy B Cells).</strong>
+          Realized PPI++ efficiency &tau;<sub>obs</sub> across 3 generator families &times; 6 judges. All 9/9 non-reasoning
+          exact-model self-audit cells (red borders) stay &lt; 1.45&times;; endogeneity-free <code>H22</code> FE + 5k Freedman&ndash;Lane
+          test is null/inconclusive (p = 0.377&ndash;0.479).
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig05_cross_family_self_audit_matrix.png">PNG</a>
+          <a href="figures/svg/fig05_cross_family_self_audit_matrix.svg">SVG</a>
+          <a href="figures/pdf/fig05_cross_family_self_audit_matrix.pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="figures/fig06_size_matched_certification_and_sequential.png" alt="Exact size-matched certification power and sequential WoR betting" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 6 — Exact Size-Matched Certification &amp; Anytime-Valid Sequential WoR Betting.</strong>
+          Left: equal-Type-I power vs. randomized exact hypergeometric testing (+40.3 pp Math, +3.2 pp HelpSteer2 at 5%),
+          noting 1-term Edgeworth collapse under extreme Math skewness (g = 6.83). Right: fixed WoR betting stopping times.
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig06_size_matched_certification_and_sequential.png">PNG</a>
+          <a href="figures/svg/fig06_size_matched_certification_and_sequential.svg">SVG</a>
+          <a href="figures/pdf/fig06_size_matched_certification_and_sequential.pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="figures/fig07_mnar_reasoning_exhaustion_and_sweep.png" alt="Cross-family MNAR reasoning exhaustion and confirmatory proxy sweep" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 7 — Cross-Family MNAR Reasoning-Token Exhaustion &amp; Confirmatory Proxy Sweep.</strong>
+          Left: defect-rate enrichment in unparsed outputs across DeepSeek v3 (1&times;4096 + 1 early stop) and OpenAI
+          <code>gpt-5-nano</code> (2&times;3072 + 1 JSON schema drift). Right: exploratory confirmatory N = 1,350
+          <code>f_miss</code> sweep (unbiased: |bias| &le; 0.0026).
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig07_mnar_reasoning_exhaustion_and_sweep.png">PNG</a>
+          <a href="figures/svg/fig07_mnar_reasoning_exhaustion_and_sweep.svg">SVG</a>
+          <a href="figures/pdf/fig07_mnar_reasoning_exhaustion_and_sweep.pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="figures/fig08_cost_frontier_and_checker_sensitivity.png" alt="Judge cost-efficiency Pareto frontier and ground-truth checker sensitivity" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 8 — Cost–Efficiency Pareto Frontier &amp; Ground-Truth Checker Uncertainty.</strong>
+          Left: uncached API cost per 1,000 judge calls vs. mean realized &tau;<sub>obs</sub> (disclosing 5/54 infinite-breakeven cells).
+          Right: simulated automated-checker flip sensitivity (0–5% noise), showing Trivia drops below 2&times; at 2% checker error.
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig08_cost_frontier_and_checker_sensitivity.png">PNG</a>
+          <a href="figures/svg/fig08_cost_frontier_and_checker_sensitivity.svg">SVG</a>
+          <a href="figures/pdf/fig08_cost_frontier_and_checker_sensitivity.pdf">PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="methodology">
+      <h2>Statistical Methodology &amp; Interactive FPC Audit Budget Explorer</h2>
+      <div class="formula-box">
+        &theta;&#770;<sub>&lambda;</sub> = y&#772;<sub>S</sub> + &lambda;(f&#772;<sub>N</sub> &minus; f&#772;<sub>S</sub>),
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        Var&#770;<sub>SRS-WOR</sub>(&theta;&#770;<sub>&lambda;</sub>) = (1 &minus; n/N) &middot; s<sup>2</sup><sub>y&minus;&lambda;f, S</sub> / n
+      </div>
+      <p>
+        Explore how judge&ndash;truth correlation &rho; translates into finite-population human audit budgets under
+        MetaAudit's FPC-exact formula (HelpSteer2 reference: N = 21,362, defect rate b = 17.5%, target &plusmn;2 pp at 90% nominal).
+        This client-side formula illustrates asymptotic variance scaling; real realized efficiency &tau;<sub>obs</sub> also reflects
+        &lambda;&#770; estimation noise, clustering, and MNAR missingness.
+      </p>
+      <div class="calc-card">
+        <label for="rhoSlider"><strong>Judge&ndash;Truth Correlation (&rho;):</strong> <span id="rhoVal">0.50</span></label>
+        <input id="rhoSlider" type="range" min="0.00" max="0.90" step="0.02" value="0.50">
+        <div class="calc-grid">
+          <div class="calc-metric"><small>Oracle Multiplier &tau;<sub>th</sub></small><strong id="tauVal">1.33&times;</strong></div>
+          <div class="calc-metric"><small>Human-Only FPC Audits</small><strong>942</strong></div>
+          <div class="calc-metric"><small>PPI++ FPC Audits</small><strong id="nPpiVal">713</strong></div>
+          <div class="calc-metric"><small>Modeled Audits Saved</small><strong id="savedVal">229 (24.3%)</strong></div>
+        </div>
+      </div>
+      <p>
+        Full derivations, four multiplier definitions (&tau;<sub>th</sub>, &tau;<sub>soft</sub>, &tau;<sub>binary</sub>, &tau;<sub>obs</sub>),
+        cluster H&aacute;jek SEs, cross-fitted <code>xPPI</code>, SRS-WOR Edgeworth bounds, WoR betting martingales, and
+        the exact Dorner algebraic inducement proof are documented in
+        <a href="https://github.com/preetb1199/MetaAudit/blob/main/docs/MATHEMATICS.md">docs/MATHEMATICS.md</a>.
+      </p>
+    </section>
+
+    <section id="limitations">
+      <h2>Scientific Limitations &amp; Audit Disclosures</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Limitation Area</th><th>Independently Verified Impact &amp; Boundary</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Dorner Soft-Score Inducement</strong></td><td>Soft log&ndash;log R&sup2; = 0.974 is algebraically induced (2b/&epsilon;<sub>soft</sub> gives R&sup2; = 0.9942; synthetic noise gives R&sup2; = 0.963). Only 16/54 Strategy B cells meet Dorner Thm 15 (&epsilon; &lt; 1). Non-circular verification uses binary Dorner Thm 16 (48/48) and realized &tau;<sub>obs</sub> (R&sup2; = 0.900).</td></tr>
+            <tr><td><strong>Generator Truncation (<code>max_tokens=1024</code>)</strong></td><td><code>no_answer</code> truncation drove 30.5–76.9% of Strategy B math defects and reverses aggregate <code>H20</code> when excluded (&epsilon;: 1.03 &rarr; 1.79).</td></tr>
+            <tr><td><strong>Hierarchical Clustering</strong></td><td>26,994 Strategy B judgments share 1,500 problems (n<sub>eff</sub> = 3,989, DEFF = 6.77). Two-way CGM SEs widen regression SEs up to 2.15&times;.</td></tr>
+            <tr><td><strong>Self-Audit <code>H22</code> &amp; <code>H13</code> Pilot Tail</strong></td><td>Endogeneity-free <code>H22</code> is inconclusive (p = 0.377&ndash;0.479), not proof of zero effect. <code>H13</code> 100-label pilots fail &le;10% error on 0/9 high-&rho; Strategy B cells (14.0–28.4%).</td></tr>
+            <tr><td><strong>Edgeworth Skewness &amp; Checker Noise</strong></td><td>1-term Edgeworth breaks down on extreme-skew Math (g = 6.83). Automated checkers have correlated blind spots (30/73 v3 LaTeX matrices); 2% noise pushes Trivia &lt; 2&times;.</td></tr>
+            <tr><td><strong>HelpSteer2 Ceiling &amp; Cross-Run Scope</strong></td><td>HelpSteer2's 3.59&times; ceiling is a heuristic under rounded 3-closest trimmed mean (96.8%) and adaptive k<sub>i</sub> (<code>H14 = FAIL</code>). 4-domain synthesis is cross-run descriptive (not factorial).</td></tr>
+            <tr><td><strong>Pending Human Annotation &amp; Licensing</strong></td><td>Blinded human/checker packages (156 HS2 + 150 Strategy B + 23 v3 math) are <strong>pending human collection</strong>; <code>H7</code> ran on simulated raters only; raw TriviaQA &amp; API completions are excluded per licensing.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="reproduce">
+      <h2>Reproducibility &amp; Offline Quick Start</h2>
+      <p>All offline commands below require <strong>$0.00 API spend</strong> and zero credentials after initial PyPI installation:</p>
+<pre>git clone https://github.com/preetb1199/MetaAudit.git
+cd MetaAudit
+python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -e ".[dev]"
+
+python scripts/demo_offline_ppi.py                              # Instant $0.00 PPI++ bias &amp; ESS demo
+ruff check src tests scripts &amp;&amp; pytest -q                       # Static lint + automated test suite
+METAAUDIT_DISABLE_PORTFOLIO_LEDGER=1 python scripts/run_all.py --config configs/smoke.yaml
+python scripts/regenerate_public_figures.py                     # Deterministic regeneration of all 8 figures</pre>
+      <p>
+        Untrusted LLM-generated code is isolated via macOS Seatbelt or non-root Docker (<code>--user 65534:65534</code>,
+        <code>--network=none</code>) and fails safely if no sandbox is available. See
+        <a href="https://github.com/preetb1199/MetaAudit/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>
+        for upstream dataset licenses.
+      </p>
+    </section>
+
+    <section id="author">
+      <h2>Citation &amp; Author</h2>
+<pre>@software{baxi2026metaaudit,
+  author  = {Baxi, Preet},
+  title   = {MetaAudit: Statistically Reliable and Cost-Efficient LLM-as-a-Judge Auditing via Finite-Population Prediction-Powered Inference},
+  year    = {2026},
+  version = {4.0.0},
+  url     = {https://github.com/preetb1199/MetaAudit},
+  note    = {Frozen audited open-source research baseline (not a peer-reviewed conference paper)}
+}</pre>
+      <p>
+        <strong>Preet Baxi</strong> &middot;
+        <a href="https://www.preet-baxi.com/">Personal Website</a> &middot;
+        <a href="https://github.com/preetb1199">GitHub</a> &middot;
+        <a href="https://scholar.google.com/citations?user=dpuZ0_IAAAAJ">Google Scholar</a> &middot;
+        <a href="METAAUDIT_RESEARCH_OVERVIEW.pdf">1-Page Research Overview (PDF)</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    MetaAudit v4.0.0 Frozen Research Baseline &middot; MIT License (Code) &middot;
+    <a href="https://github.com/preetb1199/MetaAudit">GitHub</a> &middot;
+    <a href="https://www.preet-baxi.com/">preet-baxi.com</a>
+  </footer>
+
+  <script>
+    (function () {
+      const slider = document.getElementById('rhoSlider');
+      const N = 21362, p = 0.17503, z = 1.6448536269514722, h = 0.02;
+      const n0 = (z * z * p * (1 - p)) / (h * h);
+      const nBase = n0 / (1 + (n0 - 1) / N);
+      function update() {
+        const rho = parseFloat(slider.value);
+        const tau = 1 / (1 - rho * rho);
+        const nInf = n0 / tau;
+        const nFpc = nInf / (1 + (nInf - 1) / N);
+        const saved = Math.max(0, nBase - nFpc);
+        const pct = (100 * saved) / nBase;
+        document.getElementById('rhoVal').textContent = rho.toFixed(2);
+        document.getElementById('tauVal').textContent = tau.toFixed(2) + '\u00d7';
+        document.getElementById('nPpiVal').textContent = Math.round(nFpc);
+        document.getElementById('savedVal').textContent = Math.round(saved) + ' (' + pct.toFixed(1) + '%)';
+      }
+      slider.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</body>
+</html>

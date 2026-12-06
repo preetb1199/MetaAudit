@@ -1,0 +1,20 @@
+# Full study (paper run): all of HelpSteer2 (train + validation, ~21.4k responses) and all MT-Bench
+# human judgments. Prices are USD per 1M tokens, checked Oct 2026 (re-check before running; the
+# budget guard uses them). First run `--stages data budget` to get the exact estimate for $0.
+run_name: full
+budget_usd: 40
+data: {source: hf}
+judges:
+  - {name: gpt-4o-mini, model: gpt-4o-mini, api_key_env: OPENAI_API_KEY, logprobs: true,
+     price_in: 0.15, price_out: 0.60, max_workers: 24}
+  - {name: deepseek-v4-flash, model: deepseek-v4-flash, base_url: "https://api.deepseek.com",
+     api_key_env: DEEPSEEK_API_KEY, logprobs: true, price_in: 0.14, price_out: 0.28, max_workers: 24,
+     extra_body: {thinking: {type: disabled}}}
+protocols: [direct, rubric]
+primary: {judge: gpt-4o-mini, protocol: rubric}
+manipulation: {max_items: 2000, rhos: [0.0, 0.05, 0.1, 0.2, 0.3, 0.5]}
+audit: {n_grid: [50, 100, 200, 400, 800], reps: 2000}
+certification: {reps: 1000}
+sequential: {reps: 300}
+meta_audit: {n_items: 3000, reps: 20}
+bootstrap_B: 1000

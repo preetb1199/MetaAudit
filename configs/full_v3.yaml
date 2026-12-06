@@ -1,0 +1,31 @@
+# v3 main-track run. Reuses the first full run's response cache, so every earlier call is free; new
+# spend = strong judges on HelpSteer2 + the whole verifiable-label (math) domain. Prices USD/1M tokens,
+# checked Oct 2026. Get the exact estimate for $0 first: --stages data budget
+run_name: full_v3
+cache_path: results/full/cache.sqlite
+budget_usd: 70
+data: {source: hf}
+judges:
+  - {name: gpt-4o-mini, model: gpt-4o-mini, role: weak, api_key_env: OPENAI_API_KEY, logprobs: true,
+     price_in: 0.15, price_out: 0.60, max_workers: 24}
+  - {name: deepseek-v4-flash, model: deepseek-v4-flash, role: weak, base_url: "https://api.deepseek.com",
+     api_key_env: DEEPSEEK_API_KEY, logprobs: true, price_in: 0.14, price_out: 0.28, max_workers: 24,
+     extra_body: {thinking: {type: disabled}}}
+  - {name: gpt-4.1-mini, model: gpt-4.1-mini, role: strong, api_key_env: OPENAI_API_KEY, logprobs: true,
+     price_in: 0.40, price_out: 1.60, max_workers: 24, protocols: [rubric], mtbench: false, manipulation: false}
+  - {name: deepseek-v4-flash-thinking, model: deepseek-v4-flash, role: strong, base_url: "https://api.deepseek.com",
+     api_key_env: DEEPSEEK_API_KEY, logprobs: false, max_tokens: 4096, est_out_tokens: 1200, price_in: 0.14,
+     price_out: 0.28, max_workers: 48, extra_body: {thinking: {type: enabled}}, protocols: [rubric],
+     mtbench: false, manipulation: false}
+protocols: [direct, rubric]
+primary: {judge: gpt-4o-mini, protocol: rubric}
+verifiable:
+  enabled: true
+  generator: {name: gen-gpt-4o-mini, model: gpt-4o-mini, api_key_env: OPENAI_API_KEY, temperature: 0.7,
+              max_tokens: 1024, price_in: 0.15, price_out: 0.60, est_out_tokens: 500, max_workers: 24}
+manipulation: {max_items: 2000, rhos: [0.0, 0.05, 0.1, 0.2, 0.3, 0.5]}
+audit: {n_grid: [50, 100, 200, 400, 800], reps: 2000}
+certification: {reps: 1000}
+sequential: {reps: 300}
+meta_audit: {n_items: 3000, reps: 20}
+bootstrap_B: 1000

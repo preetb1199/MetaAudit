@@ -1,0 +1,16 @@
+results/
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+.env
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/main.pdf
+paper/generated/*
+!paper/generated/.gitkeep

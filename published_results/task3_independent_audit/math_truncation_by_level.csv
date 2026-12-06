@@ -1,0 +1,19 @@
+generator,source,level,N,no_answer_rate,hit_1024_rate,defect_e2e,defect_answered
+gen-deepseek-v4-flash,gsm8k,gsm8k,247,0.0,0.0,0.0324,0.0324
+gen-deepseek-v4-flash,math,Level 1,24,0.0,0.0,0.0,0.0
+gen-deepseek-v4-flash,math,Level 2,61,0.0164,0.0164,0.1148,0.1
+gen-deepseek-v4-flash,math,Level 3,89,0.0674,0.0787,0.1348,0.0723
+gen-deepseek-v4-flash,math,Level 4,74,0.0946,0.1081,0.1351,0.0448
+gen-deepseek-v4-flash,math,Level 5,105,0.2381,0.2381,0.2762,0.05
+gen-gemini-2.5-flash-lite,gsm8k,gsm8k,247,0.0243,0.0202,0.1093,0.0871
+gen-gemini-2.5-flash-lite,math,Level 1,24,0.0417,0.0417,0.0417,0.0
+gen-gemini-2.5-flash-lite,math,Level 2,61,0.0984,0.0492,0.1967,0.1091
+gen-gemini-2.5-flash-lite,math,Level 3,89,0.2472,0.1573,0.2697,0.0299
+gen-gemini-2.5-flash-lite,math,Level 4,74,0.3378,0.2973,0.3919,0.0816
+gen-gemini-2.5-flash-lite,math,Level 5,105,0.5714,0.3905,0.6,0.0667
+gen-gpt-4o-mini,gsm8k,gsm8k,247,0.0,0.0,0.0567,0.0567
+gen-gpt-4o-mini,math,Level 1,24,0.0,0.0,0.0833,0.0833
+gen-gpt-4o-mini,math,Level 2,61,0.0164,0.0164,0.1148,0.1
+gen-gpt-4o-mini,math,Level 3,89,0.0562,0.0674,0.1798,0.131
+gen-gpt-4o-mini,math,Level 4,74,0.1486,0.1622,0.3378,0.2222
+gen-gpt-4o-mini,math,Level 5,105,0.181,0.1905,0.5143,0.407

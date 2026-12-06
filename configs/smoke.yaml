@@ -1,0 +1,30 @@
+# Offline, $0, no API keys: synthetic data + deterministic mock models. Exercises every stage incl. v4.
+run_name: smoke
+budget_usd: 0.01
+data: {source: synthetic, synthetic_items: 1200, synthetic_pairs: 400}
+judges:
+  - {name: mock-a, model: mock-a, noise: 1.2, max_workers: 4}
+  - {name: mock-b, model: mock-b, noise: 1.4, max_workers: 4}
+  - {name: mock-strong, model: mock-strong, noise: 0.5, role: strong, reasoning: true, reasoning_twin: mock-b,
+     protocols: [rubric], mtbench: false, manipulation: false}
+primary: {judge: mock-a, protocol: rubric}
+verifiable:
+  enabled: true
+  synthetic_items: 600
+  allow_unsafe_host_exec: true   # ONLY safe here because smoke uses deterministic synthetic add(a, b) fixtures
+  law_reps: 120
+  pilot_draws: 40
+  law_n: 120
+  bootstrap_B: 40
+  generators:
+    - {name: gen-weak, model: mock-weak, p_correct: 0.55, max_workers: 4, price_in: 0, price_out: 0}
+    - {name: gen-a, model: mock-a, p_correct: 0.75, max_workers: 4, price_in: 0, price_out: 0}
+    - {name: gen-strong, model: mock-strong, p_correct: 0.9, max_workers: 4, price_in: 0, price_out: 0}
+protocols: [direct, rubric]
+manipulation: {max_items: 120, rhos: [0.0, 0.2, 0.5]}
+mtbench: {min_comparisons: 60}
+audit: {n_grid: [50, 100, 200], reps: 150}
+certification: {batch_size: 500, n_audit: 100, reps: 60, p_grid: [0.05, 0.10, 0.15, 0.25]}
+sequential: {batch_size: 300, max_n: 300, reps: 40}
+meta_audit: {n_items: 600, n_workers: 20, reps: 3, gold_grid: [0, 50]}
+bootstrap_B: 100
