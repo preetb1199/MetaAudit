@@ -34,8 +34,8 @@
       <h1>MetaAudit: Statistically Reliable and Cost-Efficient LLM-as-a-Judge Evaluation</h1>
       <p class="subtitle">
         Finite-population prediction-powered inference (PPI++), cluster-aware uncertainty quantification,
-        size-matched lot certification, anytime-valid sequential testing, and forensic failure auditing
-        across four domains and four model families.
+        empirically size-matched lot certification, anytime-valid sequential testing, and forensic failure
+        auditing across four domains and four model families.
       </p>
       <p class="author-line">
         <a href="https://www.preet-baxi.com/">Preet Baxi</a> &middot; Frozen Audited Baseline &middot; December 2026
@@ -76,14 +76,16 @@
     <section id="overview">
       <h2>Research Overview &amp; Scientific Motivation</h2>
       <p>
-        Automated LLM-as-a-judge pipelines can grade tens of thousands of model outputs at negligible API cost,
-        yet <strong>judge-only averages carry systematic bias that never vanishes with scale</strong>. On NVIDIA's
-        HelpSteer2 dataset (21,362 human-rated responses), <code>gpt-4o-mini</code> estimates a 9.2% defect rate
-        against the 17.5% human consensus (&minus;8.3 pp bias and 0% judge-only 90% confidence interval coverage).
+        Automated LLM-as-a-judge pipelines can grade tens of thousands of model outputs at low API cost,
+        yet <strong>increasing evaluation sample size alone does not eliminate persistent systematic judge bias</strong>.
+        On NVIDIA's HelpSteer2 dataset (21,362 human-rated responses), <code>gpt-4o-mini</code> estimates a 9.2%
+        defect rate against the 17.5% human consensus (&minus;8.3 pp bias and 0% judge-only 90% confidence interval coverage).
       </p>
       <p>
-        <strong>MetaAudit</strong> investigates how design-based finite-population <strong>Prediction-Powered Inference (PPI++)</strong>,
-        cluster-grouped cross-fitted ensembles (<code>xPPI</code>), size-matched one-sided certification, and anytime-valid
+        <strong>MetaAudit</strong> investigates how design-based finite-population <strong>Prediction-Powered Inference (PPI++)</strong>
+        (exact finite-population design-unbiased for fixed &lambda;; asymptotically unbiased with small finite-sample
+        O(1/n) plug-in bias when &lambda;&#770; is estimated from the audit sample), cluster-grouped cross-fitted
+        ensembles (<code>xPPI</code>), empirically size-matched one-sided certification, and anytime-valid
         without-replacement (WoR) sequential betting combine cheap full-population LLM proxy scores with small random
         reference audits—while systematically auditing real-world failure modes including self-auditing parity,
         generator truncation confounds, missing-not-at-random (MNAR) reasoning-token exhaustion, extreme residual
@@ -125,16 +127,18 @@
           <p>
             5-seed SRS-WOR PPI++ restores <strong>88.6–90.2%</strong> coverage at 90% nominal (n &ge; 100) vs.
             <strong>0%</strong> judge-only; prompt-cluster H&aacute;jek PPI++ restores <strong>89.6–91.0%</strong>.
-            Modeled FPC-exact 4-judge <code>xPPI</code> cuts &plusmn;2 pp audits from <strong>942 &rarr; 703</strong> (&minus;238 labels, $16.99 API).
+            Modeled FPC-exact 4-judge <code>xPPI</code> cuts &plusmn;2 pp audits from <strong>941.8 &rarr; 703.5</strong>
+            (<strong>942 &rarr; 703</strong> rounded; 238.3 fewer audits, $16.99 API).
           </p>
         </div>
         <div class="card">
           <div class="card-tag">Certification &amp; Sequential</div>
-          <h3>+40.3 pp Size-Matched Power</h3>
+          <h3>+40.3 pp Empirically Matched Power</h3>
           <p>
-            At exact matched <strong>5% Type-I error</strong> against randomized exact hypergeometric testing,
-            <code>ppi_pp</code> gains <strong>+40.3 pp</strong> power on Math (89.8% vs. 49.5%) and
-            <strong>+3.2 pp</strong> on HelpSteer2. Fixed WoR sequential betting cuts p = 0.10 audits
+            Against an <strong>exact randomized hypergeometric test</strong> at <strong>5% Type-I error</strong>,
+            simulation-calibrated <strong>empirically size-matched</strong> <code>ppi_pp</code> gains
+            <strong>+40.3 pp</strong> power on Math (89.8% vs. 49.5%) and <strong>+3.2 pp</strong> on HelpSteer2
+            (empirical matching is not a universal exact guarantee). Fixed WoR betting cuts p = 0.10 audits
             <strong>226.0 &rarr; 205.9</strong> (&minus;8.9% WoR; Type-I &le; 7.2%).
           </p>
         </div>
@@ -162,7 +166,7 @@
           <p>
             Unparsed reasoning responses carry <strong>2.5&times;–5.6&times;</strong> higher defect rates: v3 DeepSeek-thinking
             79.1% vs. 17.1% (453/454 at 1&times;4096 + 1 early stop); Strategy B <code>gpt-5-nano</code> 75.5% overall / 85.4% math
-            (138/139 at 2&times;3072 + 1 JSON schema drift). Exploratory <code>f_miss = 0.75</code> lifts Math ESS 1.94&times; &rarr; 3.35&times;.
+            (138/139 at 2&times;3072 + 1 JSON schema drift). Post-hoc exploratory <code>f_miss = 0.75</code> on the N = 1,350 subset lifts Math ESS 1.94&times; &rarr; 3.35&times;.
           </p>
         </div>
         <div class="card">
@@ -189,7 +193,7 @@
         <div class="figure-caption">
           <strong>Figure 2 — HelpSteer2 Bias, Prompt-Cluster Coverage &amp; FPC Audit Budgets.</strong>
           Systematic judge-only bias (&minus;8.3 pp), cluster-adjusted H&aacute;jek PPI++ coverage restoration across 5 seeds,
-          and modeled FPC-exact human audit requirements for &plusmn;2 pp precision (942 &rarr; 703).
+          and modeled FPC-exact human audit requirements for &plusmn;2 pp precision (941.8 &rarr; 703.5; 942 &rarr; 703 rounded, 238.3 fewer audits).
         </div>
         <div class="figure-links">
           <a href="figures/fig02_bias_coverage_budget.png">PNG</a>
@@ -247,9 +251,10 @@
       <div class="figure-card">
         <img src="figures/fig06_size_matched_certification_and_sequential.png" alt="Exact size-matched certification power and sequential WoR betting" loading="lazy">
         <div class="figure-caption">
-          <strong>Figure 6 — Exact Size-Matched Certification &amp; Anytime-Valid Sequential WoR Betting.</strong>
-          Left: equal-Type-I power vs. randomized exact hypergeometric testing (+40.3 pp Math, +3.2 pp HelpSteer2 at 5%),
-          noting 1-term Edgeworth collapse under extreme Math skewness (g = 6.83). Right: fixed WoR betting stopping times.
+          <strong>Figure 6 — Empirically Size-Matched Certification &amp; Anytime-Valid Sequential WoR Betting.</strong>
+          Left: simulation-calibrated empirical Type-I matching of <code>ppi_pp</code> against an exact finite-sample
+          randomized hypergeometric test (+40.3 pp Math, +3.2 pp HelpSteer2 at 5%; not a universal exact finite-sample
+          guarantee), noting 1-term Edgeworth collapse under extreme Math skewness (g = 6.83). Right: fixed WoR betting stopping times.
         </div>
         <div class="figure-links">
           <a href="figures/fig06_size_matched_certification_and_sequential.png">PNG</a>
@@ -259,12 +264,13 @@
       </div>
 
       <div class="figure-card">
-        <img src="figures/fig07_mnar_reasoning_exhaustion_and_sweep.png" alt="Cross-family MNAR reasoning exhaustion and confirmatory proxy sweep" loading="lazy">
+        <img src="figures/fig07_mnar_reasoning_exhaustion_and_sweep.png" alt="Cross-family MNAR reasoning exhaustion and post-hoc exploratory proxy sweep" loading="lazy">
         <div class="figure-caption">
-          <strong>Figure 7 — Cross-Family MNAR Reasoning-Token Exhaustion &amp; Confirmatory Proxy Sweep.</strong>
+          <strong>Figure 7 — Cross-Family MNAR Reasoning-Token Exhaustion &amp; Post-Hoc Exploratory Proxy Sweep.</strong>
           Left: defect-rate enrichment in unparsed outputs across DeepSeek v3 (1&times;4096 + 1 early stop) and OpenAI
-          <code>gpt-5-nano</code> (2&times;3072 + 1 JSON schema drift). Right: exploratory confirmatory N = 1,350
-          <code>f_miss</code> sweep (unbiased: |bias| &le; 0.0026).
+          <code>gpt-5-nano</code> (2&times;3072 + 1 JSON schema drift). Right: post-hoc exploratory
+          <code>f_miss</code> sweep evaluated on the N = 1,350 confirmatory subset (not independently preregistered;
+          small observed empirical bias |bias| &le; 0.0026).
         </div>
         <div class="figure-links">
           <a href="figures/fig07_mnar_reasoning_exhaustion_and_sweep.png">PNG</a>
@@ -306,7 +312,7 @@
         <input id="rhoSlider" type="range" min="0.00" max="0.90" step="0.02" value="0.50">
         <div class="calc-grid">
           <div class="calc-metric"><small>Oracle Multiplier &tau;<sub>th</sub></small><strong id="tauVal">1.33&times;</strong></div>
-          <div class="calc-metric"><small>Human-Only FPC Audits</small><strong>942</strong></div>
+          <div class="calc-metric"><small>Human-Only FPC Audits</small><strong>941.8 (942)</strong></div>
           <div class="calc-metric"><small>PPI++ FPC Audits</small><strong id="nPpiVal">713</strong></div>
           <div class="calc-metric"><small>Modeled Audits Saved</small><strong id="savedVal">229 (24.3%)</strong></div>
         </div>
@@ -331,7 +337,7 @@
             <tr><td><strong>Generator Truncation (<code>max_tokens=1024</code>)</strong></td><td><code>no_answer</code> truncation drove 30.5–76.9% of Strategy B math defects and reverses aggregate <code>H20</code> when excluded (&epsilon;: 1.03 &rarr; 1.79).</td></tr>
             <tr><td><strong>Hierarchical Clustering</strong></td><td>26,994 Strategy B judgments share 1,500 problems (n<sub>eff</sub> = 3,989, DEFF = 6.77). Two-way CGM SEs widen regression SEs up to 2.15&times;.</td></tr>
             <tr><td><strong>Self-Audit <code>H22</code> &amp; <code>H13</code> Pilot Tail</strong></td><td>Endogeneity-free <code>H22</code> is inconclusive (p = 0.377&ndash;0.479), not proof of zero effect. <code>H13</code> 100-label pilots fail &le;10% error on 0/9 high-&rho; Strategy B cells (14.0–28.4%).</td></tr>
-            <tr><td><strong>Edgeworth Skewness &amp; Checker Noise</strong></td><td>1-term Edgeworth breaks down on extreme-skew Math (g = 6.83). Automated checkers have correlated blind spots (30/73 v3 LaTeX matrices); 2% noise pushes Trivia &lt; 2&times;.</td></tr>
+            <tr><td><strong>Certification, Skewness &amp; Checker Noise</strong></td><td>Empirical Type-I matching of <code>ppi_pp</code> is simulation-calibrated (not a universal exact finite-sample guarantee like exact randomized hypergeometric testing or WoR betting). 1-term Edgeworth breaks down on extreme-skew Math (g = 6.83). Automated checkers have correlated blind spots (30/73 v3 LaTeX matrices); 2% noise pushes Trivia &lt; 2&times;.</td></tr>
             <tr><td><strong>HelpSteer2 Ceiling &amp; Cross-Run Scope</strong></td><td>HelpSteer2's 3.59&times; ceiling is a heuristic under rounded 3-closest trimmed mean (96.8%) and adaptive k<sub>i</sub> (<code>H14 = FAIL</code>). 4-domain synthesis is cross-run descriptive (not factorial).</td></tr>
             <tr><td><strong>Pending Human Annotation &amp; Licensing</strong></td><td>Blinded human/checker packages (156 HS2 + 150 Strategy B + 23 v3 math) are <strong>pending human collection</strong>; <code>H7</code> ran on simulated raters only; raw TriviaQA &amp; API completions are excluded per licensing.</td></tr>
           </tbody>

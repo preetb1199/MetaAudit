@@ -13,7 +13,7 @@ Consider a fixed evaluation corpus $\mathcal{U} = \{1, \dots, N\}$ of model outp
   $$\theta_N = \frac{1}{N}\sum_{i=1}^{N} Y_i, \qquad b \equiv \theta_N.$$
 - A cheap, full-population LLM judge proxy score $f_i \in [0, 1]$ observed for all $i \in \mathcal{U}$, with population mean $\bar{f}_N = \frac{1}{N}\sum_{i=1}^N f_i$.
 
-A **judge-only estimator** reports $\hat{\theta}_{\text{judge}} = \bar{f}_N$. Its estimation error is $\bar{f}_N - \theta_N = \text{Bias}(f)$, which does **not** shrink as $N \to \infty$. On HelpSteer2 ($N = 21{,}362$), `gpt-4o-mini` yields $\bar{f}_N = 0.0918$ against $\theta_N = 0.1750$ (`-8.3 pp` systematic bias, `0%` judge-only 90% CI coverage).
+A **judge-only estimator** reports $\hat{\theta}_{\text{judge}} = \bar{f}_N$. Its estimation error is $\bar{f}_N - \theta_N = \text{Bias}(f)$, so **increasing evaluation sample size $N$ alone does not eliminate persistent systematic judge bias**. On HelpSteer2 ($N = 21{,}362$), `gpt-4o-mini` yields $\bar{f}_N = 0.0918$ against $\theta_N = 0.1750$ (`-8.3 pp` systematic bias, `0%` judge-only 90% CI coverage).
 
 ---
 
@@ -30,7 +30,10 @@ This estimator is design-unbiased for $\theta_N$ regardless of judge quality, bu
 
 For any tuning weight $\lambda \in \mathbb{R}$, define the finite-population PPI++ estimator:
 $$\hat{\theta}_{\lambda} = \bar{y}_S + \lambda\big(\bar{f}_N - \bar{f}_S\big) = \lambda \bar{f}_N + \frac{1}{n}\sum_{i \in S}\big(Y_i - \lambda f_i\big).$$
-Because $\mathbb{E}_S[\bar{f}_S] = \bar{f}_N$ exactly under SRS-WOR, $\hat{\theta}_{\lambda}$ is **exact finite-population unbiased** for any fixed $\lambda$ and any arbitrary (even biased or adversarially corrupted) judge $f$.
+Because $\mathbb{E}_S[\bar{f}_S] = \bar{f}_N$ identically under SRS-WOR, $\hat{\theta}_{\lambda}$ is **exact finite-population design-unbiased for any fixed (pre-specified or sample-independent) $\lambda$** and any arbitrary (even biased or adversarially corrupted) judge $f$.
+
+**Fixed $\lambda$ vs. Estimated Weight $\hat{\lambda}$ (Important Distinction):**
+When $\hat{\lambda}$ is estimated from the same audit sample $S$ (standard plug-in PPI++), $\hat{\lambda}$ is random and correlated with $\bar{f}_S$, so $\hat{\theta}_{\hat{\lambda}}$ is **not** strictly exact unbiased in finite samples; rather, it carries an $O(1/n)$ finite-sample plug-in bias and is **asymptotically unbiased (consistent)** as $n$ grows (Cochran 1977; Angelopoulos et al. 2024). Exact finite-sample design-unbiasedness can be preserved when needed via sample splitting or cross-fitting (`xPPI`).
 
 **Variance Decomposition & Optimal Weighting:**
 $$\mathrm{Var}_{\text{SRS-WOR}}(\hat{\theta}_{\lambda}) = \left(1 - \frac{n}{N}\right)\frac{1}{n}\Big(\sigma_Y^2 + \lambda^2 \sigma_f^2 - 2\lambda\,\mathrm{Cov}(Y, f)\Big).$$
@@ -78,10 +81,12 @@ with optional power-tuning $\hat{\lambda}$ applied to out-of-fold predictions. C
 
 ## 5. One-Sided Lot Certification, Edgeworth Skewness & Anytime-Valid Betting
 
-### 5.1 One-Sided Certification & Size-Matched Evaluation
+### 5.1 One-Sided Certification: Exact Randomized Hypergeometric vs. Empirically Size-Matched PPI++
 To certify $H_0: \theta_N \ge \tau$ vs. $H_1: \theta_N < \tau$ at significance level $\alpha$, reject $H_0$ (approve the dataset) when the upper one-sided confidence bound lies below $\tau$:
 $$U_{1-\alpha}(\hat{\theta}_{\hat{\lambda}}) < \tau.$$
-Because finite-sample binary residuals $D_i = Y_i - \hat{\lambda} f_i$ are positively skewed for rare defects, normal quantiles $z_{1-\alpha}$ exhibit Type-I error inflation (`12.04%` on HelpSteer2; up to `17.4%` on Strategy B Math at nominal `10%`). Therefore, **valid power comparisons must match exact empirical Type-I error** (e.g., against a randomized exact hypergeometric test at equal `5%` or `10%` Type-I).
+Because finite-sample binary residuals $D_i = Y_i - \hat{\lambda} f_i$ are positively skewed for rare defects, normal quantiles $z_{1-\alpha}$ exhibit Type-I error inflation (`12.04%` on HelpSteer2; up to `17.4%` on Strategy B Math at nominal `10%`). Two distinct standards must not be conflated:
+- **Exact finite-sample randomized hypergeometric test:** Provides a mathematical, **exact finite-sample** Type-I error guarantee $\le \alpha$ for SRS-WOR binary counts without distributional approximations.
+- **Empirically size-matched PPI++ comparison:** To evaluate power on equal footing against the exact hypergeometric benchmark, MetaAudit calibrates PPI++'s critical cutoff empirically across Monte Carlo replications so observed Type-I error matches `5%` or `10%`. This empirical matching isolates genuine variance-reduction power gains (`+40.3 pp` Math, `+3.2 pp` HelpSteer2 at `5%`), but **simulation-based empirical calibration is not a universal exact finite-sample guarantee** for arbitrary unseen populations. For strict finite-sample guarantees without skewness assumptions, use the WoR betting martingale in Section 5.3.
 
 ### 5.2 Exact SRS-WOR Edgeworth Skewness Expansion & Breakdown Regime
 **Attribution:** Babu & Singh (1985); Hall (1992, *The Bootstrap and Edgeworth Expansion*).
@@ -130,10 +135,10 @@ $$\tau_{\mathrm{soft}} \approx \frac{2b}{\varepsilon_{\mathrm{soft}}} < \frac{2}
 
 ## 7. Missingness (MNAR), Ground-Truth Uncertainty & Cost Economics
 
-### 7.1 Design-Unbiasedness Under Arbitrary MNAR Missingness
+### 7.1 Design Properties Under Arbitrary MNAR Missingness
 Suppose judge outputs fail to parse on subset $\mathcal{M} \subset \mathcal{U}$ ($M_i = 1$) with conditional defect rate $p_{\mathcal{M}} = \mathbb{P}(Y=1 \mid M=1) \neq \mathbb{P}(Y=1 \mid M=0)$ (non-ignorable MNAR).
 - **Complete-case reporting bias:** Dropping $\mathcal{M}$ biases recall; exact worst/best-case **Manski bounds** replace missing judge predictions with $0$ and $1$ respectively (`[77.07%, 86.23%]` on `v3` DeepSeek-thinking math).
-- **PPI++ exact unbiasedness:** Mapping every $i \in \mathcal{M}$ to any fixed constant $f_{\mathrm{miss}} \in [0, 1]$ before drawing $S$ yields $\mathbb{E}_S[\bar{f}_N - \bar{f}_S] = 0$ identically. Choosing $f_{\mathrm{miss}} \approx p_{\mathcal{M}}$ (or adding $M_i$ inside cross-fitted `xPPI`) reduces variance without introducing bias.
+- **Fixed-$\lambda$ exact unbiasedness vs. estimated-$\hat{\lambda}$ PPI++:** Mapping every $i \in \mathcal{M}$ to any fixed constant $f_{\mathrm{miss}} \in [0, 1]$ before drawing $S$ yields $\mathbb{E}_S[\bar{f}_N - \bar{f}_S] = 0$ identically, preserving exact finite-population unbiasedness for fixed $\lambda$ and asymptotic unbiasedness (with small observed empirical bias, $|\text{bias}| \le 0.0026$ across our post-hoc exploratory `f_miss` sweep on the `N = 1,350` confirmatory subset) for plug-in $\hat{\lambda}$. Choosing $f_{\mathrm{miss}} \approx p_{\mathcal{M}}$ (or adding $M_i$ inside cross-fitted `xPPI`) reduces variance when $p_{\mathcal{M}}$ differs substantially from parsed items.
 
 ### 7.2 FPC-Exact Audit Budgets & Breakeven Human-Label Price
 To achieve target CI half-width $h$ (e.g., $\pm 2\text{ pp}$) with asymptotic efficiency $\tau$ on population $N$:
