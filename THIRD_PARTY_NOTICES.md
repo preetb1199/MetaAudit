@@ -26,6 +26,6 @@ MetaAudit builds upon and empirically evaluates established statistical and eval
 - **Prediction-Powered Inference (PPI / PPI++ / Cross-Prediction / Active Inference):** Angelopoulos et al. (2023a, 2023b); Zrnić & Candès (2024a, 2024b).
 - **Anytime-valid betting confidence sequences:** Waudby-Smith & Ramdas (2024, JRSS-B).
 - **Finite-population Studentized Edgeworth expansions:** Babu & Singh (1985); Hall (1992); Bloznelis & Götze (2001).
-- **Verification–generation asymmetry bounds ($\tau \le (1-\rho^2)^{-1}$, $\tau \le 2/\varepsilon$):** Dorner, Nastl & Hardt (ICLR 2025).
+- **Verification–generation asymmetry bounds ($\tau \le (1-\rho^2)^{-1}$, $\tau \le 2/\varepsilon$):** Dorner, Nastl & Hardt (ICLR 2025 Oral, `arXiv:2410.13341`).
 - **Worst-case missingness bounds:** Manski (1990).
 - **Annotator reliability latent-class EM:** Dawid & Skene (1979).

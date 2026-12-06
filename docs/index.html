@@ -95,7 +95,7 @@
         <strong>Publication &amp; Attribution Notice:</strong> MetaAudit <code>v4.0.0</code> is an independently audited,
         frozen open-source research baseline—<strong>not</strong> an accepted ACL, ICML, NeurIPS, or ICLR conference paper.
         Core estimators and theoretical limits belong to published prior work (Angelopoulos et al. 2023/2024; Dorner et al.
-        ICLR 2025; Zrnic &amp; Cand&egrave;s 2024; Waudby-Smith &amp; Ramdas 2024; Hall 1992). Blinded human and checker
+        ICLR 2025 Oral, <code>arXiv:2410.13341</code>; Zrnic &amp; Cand&egrave;s 2024; Waudby-Smith &amp; Ramdas 2024; Hall 1992). Blinded human and checker
         annotation queues are built and verified, with primary human collection currently <strong>pending</strong>.
       </div>
     </section>
@@ -207,9 +207,11 @@
         <div class="figure-caption">
           <strong>Figure 3 — Audited Four-Domain Frontier &amp; Mathematical Attribution Boundary.</strong>
           Left: non-circular empirical check of realized linear &tau;<sub>obs</sub> vs. 1/&epsilon;<sub>soft</sub> (R&sup2; = 0.900;
-          cross-run HelpSteer2 + Strategy B). Right: Task 3 proof that calibrated soft &tau;<sub>soft</sub> follows
-          the zero-parameter algebraic identity 2b/&epsilon;<sub>soft</sub> (R&sup2; = 0.9942; synthetic noise gives R&sup2; = 0.963).
-          Binary Dorner et al. (ICLR 2025) Theorem 16 holds on 48/48 valid cells.
+          cross-run HelpSteer2 + Strategy B). Right: Task 3 proof that calibrated soft &tau;<sub>soft</sub> &approx; 2b/&epsilon;<sub>soft</sub>
+          follows an algebraic identity (exact under population calibration &Delta;<sub>cal</sub> = &Delta;<sub>aff</sub> = 0;
+          signed &Delta;<sub>cal</sub> &isin; [&minus;1, +1/8] under finite-sample OOF recalibration; zero-parameter R&sup2; = 0.9942;
+          synthetic noise gives R&sup2; = 0.963).
+          Binary Dorner et al. (ICLR 2025 Oral, <code>arXiv:2410.13341</code>) Theorem 16 holds on 48/48 valid cells.
         </div>
         <div class="figure-links">
           <a href="figures/fig03_dorner_frontier_and_inducement.png">PNG</a>
@@ -333,7 +335,7 @@
             <tr><th>Limitation Area</th><th>Independently Verified Impact &amp; Boundary</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Dorner Soft-Score Inducement</strong></td><td>Soft log&ndash;log R&sup2; = 0.974 is algebraically induced (2b/&epsilon;<sub>soft</sub> gives R&sup2; = 0.9942; synthetic noise gives R&sup2; = 0.963). Only 16/54 Strategy B cells meet Dorner Thm 15 (&epsilon; &lt; 1). Non-circular verification uses binary Dorner Thm 16 (48/48) and realized &tau;<sub>obs</sub> (R&sup2; = 0.900).</td></tr>
+            <tr><td><strong>Dorner Soft-Score Inducement</strong></td><td>Soft log&ndash;log R&sup2; = 0.974 is algebraically induced (&tau;<sub>soft</sub> &approx; 2b/&epsilon;<sub>soft</sub> gives R&sup2; = 0.9942, exact when &Delta;<sub>cal</sub> = &Delta;<sub>aff</sub> = 0 with signed &Delta;<sub>cal</sub> &isin; [&minus;1, +1/8] under OOF recalibration; synthetic noise gives R&sup2; = 0.963). Only 16/54 Strategy B cells meet Dorner et al. (<code>arXiv:2410.13341</code>) Thm 15 (&epsilon; &lt; 1). Non-circular verification uses binary Dorner Thm 16 (48/48) and realized &tau;<sub>obs</sub> (R&sup2; = 0.900).</td></tr>
             <tr><td><strong>Generator Truncation (<code>max_tokens=1024</code>)</strong></td><td><code>no_answer</code> truncation drove 30.5–76.9% of Strategy B math defects and reverses aggregate <code>H20</code> when excluded (&epsilon;: 1.03 &rarr; 1.79).</td></tr>
             <tr><td><strong>Hierarchical Clustering</strong></td><td>26,994 Strategy B judgments share 1,500 problems (n<sub>eff</sub> = 3,989, DEFF = 6.77). Two-way CGM SEs widen regression SEs up to 2.15&times;.</td></tr>
             <tr><td><strong>Self-Audit <code>H22</code> &amp; <code>H13</code> Pilot Tail</strong></td><td>Endogeneity-free <code>H22</code> is inconclusive (p = 0.377&ndash;0.479), not proof of zero effect. <code>H13</code> 100-label pilots fail &le;10% error on 0/9 high-&rho; Strategy B cells (14.0–28.4%).</td></tr>

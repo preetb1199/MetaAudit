@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.1 (2026-12-06 — Documentation-Only Erratum; Preserves Immutable v4.0.0)
+
+Pure documentation, bibliography, and mathematical exposition erratum leaving `v4.0.0` (`7d01b8a`) source code, test suites, public CSV/JSON data tables, and `0 / 27` empirical conclusions unchanged:
+- **Corrected Dorner et al. Primary Literature Citation:** Replaced an erroneous arXiv identifier with **`arXiv:2410.13341`** (*Limits to Scalable Evaluation at the Frontier: LLM as Judge Won't Beat Twice the Data*, Dorner, Nastl, & Hardt, ICLR 2025 Oral) across `docs/MATHEMATICS.md`, `paper/refs.bib`, `paper/main.tex`, `README.md`, `docs/index.html`, `docs/METAAUDIT_RESEARCH_OVERVIEW.md`, `docs/RELATED_WORK.md`, and `THIRD_PARTY_NOTICES.md`.
+- **Corrected Signed Calibration Remainder (`Δ_cal`):** Replaced the erroneous `v4.0.0` nonnegativity claim in `docs/MATHEMATICS.md` with the exact signed identity $\Delta_{\mathrm{cal}} = \mathbb{E}[R(1-R) - (Y-R)^2] = \mathbb{E}[(R - \mathbb{E}[Y\mid R])(1 - 2R)] \in [-1, +1/8]$, clarified exact population calibration ($\Delta_{\mathrm{cal}} = \Delta_{\mathrm{aff}} = 0 \implies \tau_{\mathrm{soft}} = 2b/\varepsilon_{\mathrm{soft}}$) vs. finite-sample cross-fitted OOF isotonic recalibration ($\tau_{\mathrm{soft}} \approx 2b/\varepsilon_{\mathrm{soft}}$, with $\Delta_{\mathrm{cal}} < 0$ explaining the `0.9886` median ratio across `47/54` Strategy B cells), and harmonized generator-accuracy notation $b := 1 - \theta_N$ in `docs/MATHEMATICS.md`.
+
 ## 4.0.0 (2026-12-06 — Frozen Audited Public Research Baseline)
 
 ### Experimental Validation & Independent Audit

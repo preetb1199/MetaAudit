@@ -30,7 +30,7 @@ Large Language Models used as automated evaluators (*LLM-as-a-judge*) can score 
 
 **MetaAudit** is a reproducible empirical research study and modular Python framework investigating how **finite-population Prediction-Powered Inference (PPI++), cross-fitted multi-judge ensembles (`xPPI`), cluster-aware variance estimation, empirically size-matched lot certification, and anytime-valid sequential testing** turn imperfect LLM judges into statistically defensible, cost-efficient auditing instruments—while exposing key failure regimes including self-auditing parity, generator truncation confounds, missing-not-at-random (MNAR) reasoning-token exhaustion, extreme residual skewness, and automated-checker blind spots.
 
-> **Release Scope & Integrity Notice:** **MetaAudit `v4.0.0`** is an independently audited, frozen open-source research baseline and software release—**not** an accepted ACL, ICML, NeurIPS, or ICLR conference paper. Prior statistical theory (Angelopoulos et al. 2023/2024; Dorner et al. ICLR 2025; Zrnic & Candès 2024; Waudby-Smith & Ramdas 2024; Hall 1992) is strictly credited throughout. Blinded human and checker annotation queues are built and verified, with primary human rating currently **pending collection**.
+> **Release Scope & Integrity Notice:** **MetaAudit `v4.0.0`** is an independently audited, frozen open-source research baseline and software release—**not** an accepted ACL, ICML, NeurIPS, or ICLR conference paper. Prior statistical theory (Angelopoulos et al. 2023/2024; Dorner et al. ICLR 2025 Oral, `arXiv:2410.13341`; Zrnic & Candès 2024; Waudby-Smith & Ramdas 2024; Hall 1992) is strictly credited throughout. Blinded human and checker annotation queues are built and verified, with primary human rating currently **pending collection**.
 
 ---
 
@@ -100,7 +100,7 @@ Every figure below is deterministically regenerated from `published_results/` vi
 
 ### Audited Four-Domain Frontier & Dorner Attribution Boundary
 ![Audited Four-Domain Frontier and Algebraic Inducement Proof](docs/figures/fig03_dorner_frontier_and_inducement.png)
-*Explicit separation of empirical verification from algebraic consequence: (A) non-circular realized linear `tau_observed_ppi` vs. `1/ε_soft` (`R² = 0.900`, cross-run HelpSteer2 + Strategy B); (B) Task 3 proof that calibrated soft `τ_soft` follows the zero-parameter algebraic identity `2b/ε_soft` (`R² = 0.9942`; synthetic Gaussian noise gives `R² = 0.963`). Binary Dorner et al. (ICLR 2025) Theorem 16 holds on `48/48` valid cells (`0` violations).* ([SVG](docs/figures/svg/fig03_dorner_frontier_and_inducement.svg) · [PDF](docs/figures/pdf/fig03_dorner_frontier_and_inducement.pdf))
+*Explicit separation of empirical verification from algebraic consequence: (A) non-circular realized linear `tau_observed_ppi` vs. `1/ε_soft` (`R² = 0.900`, cross-run HelpSteer2 + Strategy B); (B) Task 3 proof that calibrated soft `τ_soft ≈ 2b/ε_soft` follows an algebraic identity (exact under population calibration `Δ_cal = Δ_aff = 0`; signed `Δ_cal ∈ [−1, +1/8]` under finite-sample OOF isotonic recalibration; zero-parameter `R² = 0.9942`; synthetic Gaussian noise gives `R² = 0.963`). Binary Dorner et al. (ICLR 2025 Oral, `arXiv:2410.13341`) Theorem 16 holds on `48/48` valid cells (`0` violations).* ([SVG](docs/figures/svg/fig03_dorner_frontier_and_inducement.svg) · [PDF](docs/figures/pdf/fig03_dorner_frontier_and_inducement.pdf))
 
 ### Generator `max_tokens = 1024` Math Truncation Confound & Benchmark Disaggregation
 ![Generator Truncation Sensitivity and Benchmark Subgroups](docs/figures/fig04_truncation_sensitivity_and_domain_subgroups.png)
@@ -188,7 +188,7 @@ Ordinary quick-start commands **never** call paid APIs. To run live experiments 
 
 ## Scientific Limitations & Audit Disclosures
 
-1. **Dorner Soft-Extension Algebraic Inducement:** Soft log–log `R² = 0.974` is largely algebraic (`τ_soft ≈ 2b/ε_soft` gives `R² = 0.9942`; random noise gives `R² = 0.963`). Only `16/54` Strategy B cells meet Dorner Thm 15's strict `ε < 1` scope.
+1. **Dorner Soft-Extension Algebraic Inducement:** Soft log–log `R² = 0.974` is largely algebraic (`τ_soft ≈ 2b/ε_soft` gives `R² = 0.9942`, exact when `Δ_cal = Δ_aff = 0` with signed `Δ_cal ∈ [−1, +1/8]` under finite-sample OOF recalibration; random noise gives `R² = 0.963`). Only `16/54` Strategy B cells meet Dorner et al. (`arXiv:2410.13341`) Thm 15's strict `ε < 1` scope.
 2. **Generator `max_tokens = 1024` Math Truncation:** Truncated `no_answer` responses account for `30.5%–76.9%` of Strategy B math defects and reverse aggregate `H20` when excluded (`ε: 1.03 → 1.79`). Math is **not** universally easier to verify than Code or Trivia.
 3. **Hierarchical Clustering:** Strategy B's `26,994` judgments share `1,500` problems (`n_eff = 3,989`, `DEFF = 6.77`). Two-way CGM SEs widen `dorner_regression` SEs up to `2.15×`, eliminating `domain_math` (`p = 0.260`).
 4. **Inconclusive Self-Audit Residual (`H22`):** Endogeneity-free FE and Freedman–Lane permutations fail to reject the null (`p = 0.377–0.479`), which is inconclusive rather than proof of zero self-audit effect.

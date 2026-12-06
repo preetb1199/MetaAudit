@@ -3,6 +3,8 @@
 This document provides the complete mathematical specification of MetaAudit's estimators, confidence intervals, certification tests, missing-data bounds, and efficiency diagnostics, together with strict attribution to established statistical and machine learning literature.
 
 > **Attribution Principle:** MetaAudit is an **empirical evaluation study and reproducible auditing framework**. All core estimators, variance bounds, sequential betting martingales, and sample-size limits belong to published prior work (cited inline below). We explicitly separate published theory, exact algebraic consequences, empirical verification, and project-specific diagnostic findings.
+>
+> **v4.0.1 Documentation Erratum:** Preserves immutable `v4.0.0` code and empirical tables while correcting the Dorner et al. arXiv identifier to **`arXiv:2410.13341`** (ICLR 2025 Oral), replacing the erroneous nonnegativity claim on the calibration remainder with the exact signed identity $\Delta_{\mathrm{cal}} = \mathbb{E}[R(1-R) - (Y-R)^2] = \mathbb{E}[(R-m(R))(1-2R)] \in [-1, +1/8]$, and resolving the Section 1 vs. Section 6.2 notation collision on $b$.
 
 ---
 
@@ -10,10 +12,10 @@ This document provides the complete mathematical specification of MetaAudit's es
 
 Consider a fixed evaluation corpus $`\mathcal{U} = \{1, \dots, N\}`$ of model outputs. Each item $`i \in \mathcal{U}`$ has:
 
-- An unobserved reference binary defect indicator $`Y_i \in \{0, 1\}`$ (e.g., human consensus helpfulness $`\le 1`$, or mathematically/programmatically incorrect solution), defining the **finite-population estimand**:
+- An unobserved reference binary defect indicator $`Y_i \in \{0, 1\}`$ (e.g., human consensus helpfulness $`\le 1`$, or mathematically/programmatically incorrect solution), defining the **finite-population estimand** (defect rate):
 
 ```math
-\theta_N = \frac{1}{N}\sum_{i=1}^{N} Y_i, \qquad b \equiv \theta_N.
+\theta_N = \frac{1}{N}\sum_{i=1}^{N} Y_i.
 ```
 
 - A cheap, full-population LLM judge proxy score $`f_i \in [0, 1]`$ observed for all $`i \in \mathcal{U}`$, with population mean $`\bar{f}_N = \frac{1}{N}\sum_{i=1}^N f_i`$.
@@ -189,20 +191,27 @@ By Ville's inequality, stopping as soon as $`M_t(\tau) \ge 1/\alpha`$ provides a
 
 ### 6.2 Dorner et al. (ICLR 2025) Attribution & Exact Algebraic Inducement Proof
 
-**Attribution:** Dorner, Nastl, & Hardt (*ICLR* 2025, `arXiv:2410.03784v3`, Theorems 15–16) prove that for a binary evaluator with base-rate-normalized error $`\varepsilon < 1`$, variance reduction cannot exceed $`\tau \le 2 / \varepsilon`$.
+**Attribution:** Dorner, Nastl, & Hardt (*ICLR* 2025 Oral, `arXiv:2410.13341`, Theorems 15–16) prove that for a binary evaluator with base-rate-normalized error $`\varepsilon < 1`$, variance reduction cannot exceed $`\tau \le 2 / \varepsilon`$.
 
 **Task 3 Algebraic Inducement Proof (Not a Novel Law):**
-MetaAudit's soft extension defines $`\mathrm{SO}(R)`$ and $`\varepsilon_{\mathrm{soft}} = (1 - \mathrm{SO}(R))/(1 - b)`$. Expanding $`\mathrm{SO}(R)`$ and $`\mathrm{MSE}(Y, R) = \mathbb{E}[(Y - R)^2]`$ pointwise gives the **exact algebraic identity** (verified to `1.94e-16` across all 58 cells):
+Following `src/metaaudit/analysis/dorner.py`, let $`b := 1 - \theta_N = \mathbb{P}(Y = 0) \in (0, 1)`$ denote generator accuracy (so $`\mathrm{Var}(Y) = b(1-b)`$), and define soft agreement $`\mathrm{SO}(R) := \mathbb{E}[Y R + (1 - Y)(1 - R)]`$ and soft error ratio $`\varepsilon_{\mathrm{soft}} := (1 - \mathrm{SO}(R)) / (1 - b)`$ for any continuous defect score $`R \in [0, 1]`$. Since $`Y \in \{0, 1\} \implies Y^2 \equiv Y`$, expanding $`1 - \mathrm{SO}(R) = \mathbb{E}[Y + R - 2YR]`$ and $`2\,\mathrm{MSE}(Y, R) = 2\,\mathbb{E}[Y - 2YR + R^2]`$ pointwise gives the **exact algebraic identity** (verified to `2.22e-16` across all 54 Strategy B cells):
 
 ```math
 1 - \mathrm{SO}(R) = 2\,\mathrm{MSE}(Y, R) + \Delta_{\mathrm{cal}}, \qquad 1 - \rho^2(Y, R) = \frac{\varepsilon_{\mathrm{soft}}}{2b} - \frac{\Delta_{\mathrm{cal}} + 2\Delta_{\mathrm{aff}}}{2b(1-b)},
 ```
 
-where $`\Delta_{\mathrm{cal}} \ge 0`$ vanishes under calibration ($`\mathbb{E}[Y\mid R] = R`$) and $`\Delta_{\mathrm{aff}} \ge 0`$ is affine recalibration gain. Consequently, for any calibrated score $`R`$:
+where:
+- $`\Delta_{\mathrm{cal}} := \mathbb{E}\big[R(1-R) - (Y-R)^2\big] = \mathbb{E}\big[(R - m(R))(1 - 2R)\big]`$ (with $`m(R) := \mathbb{E}[Y \mid R]`$) is a **signed** calibration remainder with sharp deterministic bounds $`\Delta_{\mathrm{cal}} \in [-1, +1/8]`$ over $`(Y, R) \in \{0, 1\} \times [0, 1]`$ (attaining $`-1`$ at $`(1, 0)`$ or $`(0, 1)`$, and $`+1/8`$ at $`(0, 1/4)`$ or $`(1, 3/4)`$ — correcting the erroneous `v4.0.0` nonnegativity claim). It vanishes identically under exact calibration ($`m(R) = R`$), is positive under underconfidence toward $`0.5`$, and is negative under overconfidence toward $`\{0, 1\}`$.
+- $`\Delta_{\mathrm{aff}} := \mathrm{MSE}(Y, R) - \min_{\alpha,\beta \in \mathbb{R}}\mathbb{E}[(Y - \alpha - \beta R)^2] = (\mathbb{E}[Y - R])^2 + (1 - \beta^*)^2\mathrm{Var}(R) \ge 0`$ is the nonnegative affine recalibration reduction (with $`\beta^* = \mathrm{Cov}(Y, R)/\mathrm{Var}(R)`$ when $`\mathrm{Var}(R) > 0`$, else $`0`$).
+
+Consequently:
+- **Exact population calibration ($`m(R) = R`$ a.s.):** Both $`\Delta_{\mathrm{cal}} = 0`$ and $`\Delta_{\mathrm{aff}} = 0`$ identically, yielding exact algebraic equality (for $`0 < b < 1`$, $`\varepsilon_{\mathrm{soft}} > 0`$):
 
 ```math
-\tau_{\mathrm{soft}} \approx \frac{2b}{\varepsilon_{\mathrm{soft}}} < \frac{2}{\varepsilon_{\mathrm{soft}}} \qquad (\text{by algebra alone}).
+\tau_{\mathrm{soft}} = \frac{2b}{\varepsilon_{\mathrm{soft}}} < \frac{2}{\varepsilon_{\mathrm{soft}}} \qquad (\text{by algebra alone}).
 ```
+
+- **Finite-sample cross-fitted isotonic $`R(f)`$:** Approximate calibration yields $`\tau_{\mathrm{soft}} \approx 2b/\varepsilon_{\mathrm{soft}}`$, while mild out-of-fold tail overconfidence makes $`\Delta_{\mathrm{cal}} < 0`$ (`52/54` Strategy B cells directly, median `-0.001212`; $`\Delta_{\mathrm{cal}} + 2\Delta_{\mathrm{aff}} < 0`$ in `47/54` saved Strategy B cells and `51/58` four-domain cells), placing $`\tau_{\mathrm{soft}} < 2b/\varepsilon_{\mathrm{soft}}`$ (median ratio `0.9886` / `0.9900`) — behavior impossible under a nonnegative remainder. Conversely, strongly underconfident uncalibrated scores ($`\Delta_{\mathrm{cal}} > 0`$) can exceed $`2/\varepsilon_{\mathrm{soft}}`$.
 
 - Zero-parameter $`\log(2b/\varepsilon_{\mathrm{soft}})`$ achieves **`R² = 0.99423`** (`54` Strategy B cells) and **`R² = 0.99426`** (`58` four-domain cells).
 - **54 synthetic random Gaussian noise cells** reproduce `R² = 0.9630` (`log(1/eps_soft)` alone) / `0.9949` (`+ log b`) with `0 / 51` bound violations.
@@ -225,7 +234,7 @@ Suppose judge outputs fail to parse on subset $`\mathcal{M} \subset \mathcal{U}`
 To achieve target CI half-width $`h`$ (e.g., `±2 pp`) with asymptotic efficiency $`\tau`$ on population $`N`$:
 
 ```math
-n_{\infty} = \frac{z_{1-\alpha/2}^2\, b(1-b)}{\tau\, h^2}, \qquad n_{\text{FPC}}(\tau) = \frac{n_{\infty}}{1 + (n_{\infty} - 1)/N}.
+n_{\infty} = \frac{z_{1-\alpha/2}^2\, \theta_N(1-\theta_N)}{\tau\, h^2}, \qquad n_{\text{FPC}}(\tau) = \frac{n_{\infty}}{1 + (n_{\infty} - 1)/N}.
 ```
 
 If scoring all $`N`$ items with an LLM judge costs $`C_{\text{judge}}`$, the **breakeven human-label price** is:
@@ -245,7 +254,7 @@ In Strategy B, `5 / 54` (`9.3%`) cells have $`c_{\text{human}}^* = +\infty`$ ($`
 3. Babu, G. J., & Singh, K. (1985). Edgeworth Expansions for Sampling Without Replacement from Finite Populations. *Journal of Multivariate Analysis*, 17(3), 261–278.
 4. Cameron, A. C., Gelbach, J. B., & Miller, D. L. (2011). Robust Inference With Multiway Clustering. *Journal of Business & Economic Statistics*, 29(2), 238–249.
 5. Cochran, W. G. (1977). *Sampling Techniques* (3rd ed.). Wiley.
-6. Dorner, F. E., Nastl, V. Y., & Hardt, M. (2025). Limits to Scalable Evaluation at the Frontier: LLM as Judge Won't Beat Twice the Data. *ICLR 2025* (`arXiv:2410.03784v3`).
+6. Dorner, F. E., Nastl, V. Y., & Hardt, M. (2025). Limits to Scalable Evaluation at the Frontier: LLM as Judge Won't Beat Twice the Data. *ICLR 2025* (Oral; `arXiv:2410.13341`).
 7. Hall, P. (1992). *The Bootstrap and Edgeworth Expansion*. Springer.
 8. Hines, K., Lopez, G., Hall, M., Zarfati, F., Zunger, Y., & Kiciman, E. (2024). Defending Against Indirect Prompt Injection Attacks With Spotlighting. *arXiv:2403.14720*.
 9. Särndal, C.-E., Swensson, B., & Wretman, J. (1992). *Model Assisted Survey Sampling*. Springer.
