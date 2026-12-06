@@ -394,8 +394,8 @@ python scripts/regenerate_public_figures.py                     # Deterministic 
   <script>
     (function () {
       const slider = document.getElementById('rhoSlider');
-      const N = 21362, p = 0.17503, z = 1.6448536269514722, h = 0.02;
-      const n0 = (z * z * p * (1 - p)) / (h * h);
+      // Exact Task 2 5-seed infinite-population classical baseline (corrected_audit_cost.csv: n_needed_inf_pop = 970.981 -> n_needed_fpc = 941.838)
+      const N = 21362, n0 = 970.9810629762752;
       const nBase = n0 / (1 + (n0 - 1) / N);
       function update() {
         const rho = parseFloat(slider.value);
@@ -406,8 +406,8 @@ python scripts/regenerate_public_figures.py                     # Deterministic 
         const pct = (100 * saved) / nBase;
         document.getElementById('rhoVal').textContent = rho.toFixed(2);
         document.getElementById('tauVal').textContent = tau.toFixed(2) + '\u00d7';
-        document.getElementById('nPpiVal').textContent = Math.round(nFpc);
-        document.getElementById('savedVal').textContent = Math.round(saved) + ' (' + pct.toFixed(1) + '%)';
+        document.getElementById('nPpiVal').textContent = nFpc.toFixed(1) + ' (' + Math.round(nFpc) + ')';
+        document.getElementById('savedVal').textContent = saved.toFixed(1) + ' (' + pct.toFixed(1) + '%)';
       }
       slider.addEventListener('input', update);
       update();
